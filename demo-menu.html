@@ -3,12 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo Menú Digital QR — La Brasa Cali | Creado por ARTIMP Publicidad</title>
-  <meta name="description" content="Prueba en vivo cómo funciona un Menú Digital QR creado por ARTIMP · El Arte de la Impresión con carrito y pedidos directos a WhatsApp." />
+  <title>Demo Menú Digital QR para Restaurantes en Cali | ARTIMP Publicidad</title>
+  <meta name="description" content="Prueba en vivo cómo funciona un Menú Digital QR creado por ARTIMP Publicidad en Cali: sin mensualidades, sin descargar apps, con carrito interactivo y pedidos directos a WhatsApp." />
+  <meta name="keywords" content="menú digital QR Cali, carta digital QR restaurante Cali, menú QR WhatsApp sin mensualidades, catálogo digital QR Cali, ARTIMP Publicidad" />
+  <meta name="author" content="ARTIMP Publicidad" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="geo.region" content="CO-VAC" />
+  <meta name="geo.placename" content="Santiago de Cali, Valle del Cauca" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://artimppublic.github.io/demo-menu.html" />
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ARTIMP · El Arte de la Impresión" />
+  <meta property="og:title" content="Demo Menú Digital QR — Pedidos Directos a WhatsApp | ARTIMP Cali" />
+  <meta property="og:description" content="Interactúa con esta carta digital QR en vivo: filtra categorías, arma tu pedido y envíalo estructurado a WhatsApp. Pago único sin comisiones." />
+  <meta property="og:image" content="https://artimppublic.github.io/assets/atelier-artimp.jpg" />
+  <meta property="og:image:alt" content="Demo de Menú Digital QR para restaurantes creado por ARTIMP Publicidad Cali" />
+  <meta property="og:url" content="https://artimppublic.github.io/demo-menu.html" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Demo Menú Digital QR | ARTIMP Publicidad Cali" />
+  <meta name="twitter:description" content="Prueba en vivo cómo tus clientes piden desde su celular sin instalar apps ni pagar comisiones." />
+  <meta name="twitter:image" content="https://artimppublic.github.io/assets/atelier-artimp.jpg" />
+
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/artimp-logo-circle.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #07090f;
@@ -29,6 +55,18 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .artimp-bar {
       background: rgba(8, 13, 26, 0.92);
@@ -241,18 +279,69 @@
       font-weight: 600;
     }
   </style>
+
+  <!-- Structured Data: WebApplication + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://artimppublic.github.io/demo-menu.html#app",
+        "name": "Demo Menú Digital QR con Pedidos a WhatsApp — ARTIMP Publicidad",
+        "url": "https://artimppublic.github.io/demo-menu.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "inLanguage": "es-CO",
+        "description": "Sistema de menú y catálogo digital interactivo con código QR para restaurantes, cafés y comercios en Cali, con envío automático de pedidos a WhatsApp y pago único sin mensualidades.",
+        "creator": {
+          "@id": "https://artimppublic.github.io/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "COP",
+          "availability": "https://schema.org/InStock",
+          "areaServed": {
+            "@type": "City",
+            "name": "Cali"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://artimppublic.github.io/demo-menu.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://artimppublic.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Demo Menú Digital QR",
+            "item": "https://artimppublic.github.io/demo-menu.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="artimp-bar">
     <a class="artimp-brand-mini" href="index.html">
-      <img src="assets/artimp-logo-circle.png" alt="ARTIMP" width="30" height="30" />
+      <img src="assets/artimp-logo-circle.png" alt="Logotipo Oficial ARTIMP Publicidad Cali" width="30" height="30" />
       <span><strong>ARTIMP</strong> · Demo Menú Digital QR</span>
     </a>
-    <a class="cta-mini" href="https://wa.me/573167283557?text=%C2%A1Hola%20ARTIMP!%20Prob%C3%A9%20la%20demo%20del%20Men%C3%BA%20Digital%20QR%20y%20quiero%20cotizar%20uno%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar mi menú</a>
+    <a class="cta-mini" href="https://wa.me/573167283557?text=%C2%A1Hola%20ARTIMP!%20Prob%C3%A9%20la%20demo%20del%20Men%C3%BA%20Digital%20QR%20y%20quiero%20cotizar%20uno%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar mi menú</a>
   </div>
 
   <main class="wrap">
-    <a class="back-link" href="index.html">← Volver a ARTIMP Publicidad</a>
+    <nav aria-label="Ruta de navegación">
+      <a class="back-link" href="index.html">← Volver a ARTIMP Publicidad</a>
+    </nav>
 
     <header class="rest-header">
       <span class="rest-badge">● Demo Interactiva · Pedidos a WhatsApp</span>
@@ -260,32 +349,45 @@
       <p>Hamburguesas artesanales &amp; parrilla · Cali, Valle</p>
     </header>
 
-    <div class="cats" id="cats">
-      <button class="cat-btn active" data-cat="all">Todos</button>
-      <button class="cat-btn" data-cat="burgers">Hamburguesas</button>
-      <button class="cat-btn" data-cat="parrilla">Parrilla</button>
-      <button class="cat-btn" data-cat="bebidas">Bebidas</button>
+    <div class="cats" id="cats" role="tablist" aria-label="Categorías del menú">
+      <button type="button" class="cat-btn active" data-cat="all">Todos</button>
+      <button type="button" class="cat-btn" data-cat="burgers">Hamburguesas</button>
+      <button type="button" class="cat-btn" data-cat="parrilla">Parrilla</button>
+      <button type="button" class="cat-btn" data-cat="bebidas">Bebidas</button>
     </div>
+
+    <!-- Contenido semántico base indexable por motores de búsqueda -->
+    <section class="sr-only">
+      <h2>Menú Digital QR Interactivo creado por ARTIMP Publicidad Cali</h2>
+      <p>Ejemplo funcional de carta digital con código QR para restaurantes, gastrobares, cafés y negocios de comida rápida en Cali. Incluye carrito de compras y envío estructurado por WhatsApp sin comisiones ni mensualidades.</p>
+      <ul>
+        <li>Burger Doble Cheddar - Hamburguesas artesanales</li>
+        <li>Crispy Pollo Miel Mostaza - Hamburguesas</li>
+        <li>Costillas BBQ 400g - Parrilla</li>
+        <li>Picada Caleña x2 - Parrilla</li>
+        <li>Limonada de Coco y Soda Italiana Frutos Rojos - Bebidas</li>
+      </ul>
+    </section>
 
     <div class="menu-list" id="menuList"></div>
 
-    <div class="demo-footer">
-      <img src="assets/artimp-logo-circle.png" alt="ARTIMP · El Arte de la Impresión" width="64" height="64" />
+    <footer class="demo-footer">
+      <img src="assets/artimp-logo-circle.png" alt="ARTIMP · El Arte de la Impresión Cali" width="64" height="64" loading="lazy" />
       <p><strong style="color:#fff">Tecnología Menú QR por ARTIMP · El Arte de la Impresión</strong><br/>Adaptamos este sistema a restaurantes, cafés, barberías, spas y tiendas en Cali y toda Colombia.</p>
       <div class="demo-socials">
-        <a href="https://www.youtube.com/@artimppublicidad164" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/artimp.cali/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/artimp.cali" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@artimppublicidad164" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/artimp.cali/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/artimp.cali" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
-    </div>
+    </footer>
   </main>
 
-  <div class="cart-bar" id="cartBar">
+  <div class="cart-bar" id="cartBar" role="region" aria-live="polite">
     <div>
       <strong id="cartCount">0 productos · $0</strong>
       <small>Pedido listo para enviar por WhatsApp</small>
     </div>
-    <button class="cart-send" id="cartSend">Enviar Pedido →</button>
+    <button type="button" class="cart-send" id="cartSend">Enviar Pedido →</button>
   </div>
 
   <script>
@@ -318,8 +420,8 @@
               <div class="dish-price">${formatCOP(item.price)}</div>
             </div>
             <div class="qty-ctrl">
-              ${q > 0 ? `<button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button><span class="qty-num">${q}</span>` : ''}
-              <button class="qty-btn add" onclick="changeQty(${item.id}, 1)">+</button>
+              ${q > 0 ? `<button type="button" class="qty-btn" aria-label="Quitar ${item.name}" onclick="changeQty(${item.id}, -1)">−</button><span class="qty-num">${q}</span>` : ''}
+              <button type="button" class="qty-btn add" aria-label="Agregar ${item.name}" onclick="changeQty(${item.id}, 1)">+</button>
             </div>
           </article>
         `;
@@ -363,7 +465,7 @@
         }
       }
       const msg = `¡Hola ARTIMP! Probé la *Demo de Menú Digital QR* con este pedido de muestra:\n\n${lines.join('\n')}\n\n*Total muestra:* ${formatCOP(total)} COP\n\nMe interesa cotizar un menú digital así para mi negocio.`;
-      window.open(`https://wa.me/573167283557?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      window.open(`https://wa.me/573167283557?text=${encodeURIComponent(msg)}`, '_blank', 'noopener noreferrer');
     });
 
     render();
