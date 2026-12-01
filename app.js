@@ -12,7 +12,7 @@ const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@artimppublicidad164";
 // ============================================================================
 const YOUTUBE_VIDEOS = [
   {
-    videoId: "",
+    videoId: "https://youtu.be/MWrwUqiQDK8",
     category: "Avisos 3D LED",
     duration: "HD",
     title: "Avisos Volumétricos 3D, Acrílico y Neón Flex en Cali",
@@ -20,7 +20,7 @@ const YOUTUBE_VIDEOS = [
     thumb: "assets/atelier-artimp.jpg"
   },
   {
-    videoId: "",
+    videoId: "https://youtu.be/oKfrnEbYosI",
     category: "Menús Digitales QR",
     duration: "HD",
     title: "Menú Digital QR Interactivo con Pedidos Directos a WhatsApp",
@@ -28,7 +28,7 @@ const YOUTUBE_VIDEOS = [
     thumb: "assets/atelier-artimp.jpg"
   },
   {
-    videoId: "",
+    videoId: "https://youtu.be/HMwpUmL-nmw",
     category: "Litografía & UV",
     duration: "HD",
     title: "Tarjetas con Brillo UV Sectorizado y Código QR Integrado",
@@ -36,7 +36,7 @@ const YOUTUBE_VIDEOS = [
     thumb: "assets/atelier-artimp.jpg"
   },
   {
-    videoId: "",
+    videoId: "https://youtu.be/invuwuURy5g",
     category: "Mostrador POP",
     duration: "HD",
     title: "Habladores QR Duales para Pagos Nequi y Reseñas Google 5★",
