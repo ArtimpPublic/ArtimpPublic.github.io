@@ -51,204 +51,137 @@ let selectedProducts = [];
 let threeSceneInitialized = false;
 
 /* ==========================================================================
-   1. MOTOR 3D INTERACTIVO DEL HERO (CARGA DIFERIDA PARA SEO / PAGESPEED)
+   1. ANIMACIÓN GRÁFICA INTERACTIVA: IMPRESIÓN CMYK + DISEÑO EN VIVO
    ========================================================================== */
 function loadThreeJsDeferred() {
   const container = document.getElementById("hero-3d-stage");
   if (!container || threeSceneInitialized) return;
-
-  const init = () => {
-    if (window.THREE) {
-      initHero3DScene(container);
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-    script.defer = true;
-    script.onload = () => initHero3DScene(container);
-    script.onerror = () => switchHeroView("photo");
-    document.head.appendChild(script);
-  };
-
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(init, { timeout: 1200 });
-  } else {
-    setTimeout(init, 250);
-  }
-}
-
-function initHero3DScene(container) {
-  if (!window.THREE || threeSceneInitialized) return;
   threeSceneInitialized = true;
 
-  const THREE = window.THREE;
-  const width = container.clientWidth || 440;
-  const height = container.clientHeight || 310;
+  container.innerHTML = `
+    <div class="cmyk-grid-bg relative w-full h-full flex items-center justify-center p-4 select-none overflow-hidden">
+      <!-- Indicador superior -->
+      <div class="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] font-bold text-slate-200">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span>DISEÑO + IMPRESIÓN CMYK</span>
+      </div>
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-  camera.position.set(0, 0.25, 6.2);
+      <!-- Lápiz gráfico flotante -->
+      <div class="cmyk-pencil-float absolute top-4 right-4 z-20 w-10 h-10 rounded-xl bg-slate-900/90 border border-orange-400/50 flex items-center justify-center shadow-lg shadow-orange-500/20" title="Diseño Gráfico Vectorial">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z" stroke="#38BDF8" fill="rgba(56,189,248,0.18)"/>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" stroke="#F97316" fill="rgba(249,115,22,0.15)"/>
+          <circle cx="11" cy="11" r="2" stroke="#FACC15"/>
+        </svg>
+      </div>
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.domElement.id = "hero-3d-canvas";
+      <!-- Lienzo interactivo con inclinación 3D -->
+      <div id="cmyk-tilt-card" class="cmyk-tilt-wrapper relative w-[245px] sm:w-[270px] h-[168px] sm:h-[178px] rounded-xl shadow-2xl">
+        <!-- Guías de corte de imprenta en las 4 esquinas -->
+        <span class="absolute -top-2 -left-2 w-3 h-3 border-t-2 border-l-2 border-sky-400/70"></span>
+        <span class="absolute -top-2 -right-2 w-3 h-3 border-t-2 border-r-2 border-pink-400/70"></span>
+        <span class="absolute -bottom-2 -left-2 w-3 h-3 border-b-2 border-l-2 border-yellow-400/70"></span>
+        <span class="absolute -bottom-2 -right-2 w-3 h-3 border-b-2 border-r-2 border-slate-400/70"></span>
 
-  const loaderEl = document.getElementById("hero-3d-loader");
-  if (loaderEl) loaderEl.remove();
-  container.appendChild(renderer.domElement);
+        <!-- CAPA 1: BOCETO VECTORIAL (ANTES DE IMPRIMIR) -->
+        <div class="absolute inset-0 rounded-xl bg-slate-900/95 border border-dashed border-sky-500/40 p-4 flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] font-mono text-sky-400/70 uppercase">BOCETO.AI · 300 DPI</span>
+            <span class="text-[9px] font-mono text-slate-500">+ REGISTRO</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-heading text-2xl font-extrabold tracking-tight text-transparent" style="-webkit-text-stroke: 1px rgba(56,189,248,0.55);">
+              ARTIMP
+            </div>
+            <div class="h-1.5 w-32 rounded-full border border-sky-500/35"></div>
+            <div class="h-1.5 w-20 rounded-full border border-slate-600/60"></div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-2 rounded-xs border border-sky-400/40"></span>
+            <span class="w-5 h-2 rounded-xs border border-pink-400/40"></span>
+            <span class="w-5 h-2 rounded-xs border border-yellow-400/40"></span>
+            <span class="w-5 h-2 rounded-xs border border-slate-400/40"></span>
+          </div>
+        </div>
 
-  // Iluminación de estudio + neón
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
-  scene.add(ambientLight);
+        <!-- CAPA 2: PIEZA IMPRESA A TODO COLOR CMYK + BRILLO UV -->
+        <div class="cmyk-printed-layer absolute inset-0 rounded-xl bg-white border border-slate-200 p-4 flex flex-col justify-between overflow-hidden shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] font-mono font-bold text-sky-700 uppercase">FULL COLOR CMYK</span>
+            <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 text-[9px] font-bold">BRILLO UV</span>
+          </div>
 
-  const cyanLight = new THREE.PointLight(0x0ea5e9, 2.4, 20);
-  cyanLight.position.set(-4, 3, 4);
-  scene.add(cyanLight);
+          <div class="space-y-1">
+            <div class="font-heading text-2xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 via-pink-600 to-orange-500 bg-clip-text text-transparent">
+              ARTIMP
+            </div>
+            <div class="text-[10px] font-bold text-slate-800 uppercase tracking-wide">
+              El Arte de la Impresión · Cali
+            </div>
+            <div class="text-[9px] text-slate-500 font-medium">
+              Avisos 3D LED · Litografía · Menús QR
+            </div>
+          </div>
 
-  const orangeLight = new THREE.PointLight(0xf97316, 2.2, 20);
-  orangeLight.position.set(4, -2.5, 4);
-  scene.add(orangeLight);
+          <!-- Barras de calibración CMYK reales -->
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded-xs bg-[#00AEEF] text-white text-[8px] font-black">C</span>
+              <span class="px-1.5 py-0.5 rounded-xs bg-[#EC008C] text-white text-[8px] font-black">M</span>
+              <span class="px-1.5 py-0.5 rounded-xs bg-[#FFF200] text-slate-900 text-[8px] font-black">Y</span>
+              <span class="px-1.5 py-0.5 rounded-xs bg-[#0F172A] text-white text-[8px] font-black">K</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-800 text-[18px]">qr_code_2</span>
+          </div>
 
-  const group = new THREE.Group();
-  scene.add(group);
+          <!-- Destello diagonal de Brillo UV -->
+          <div class="cmyk-uv-gloss pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-white/80 to-transparent"></div>
+        </div>
 
-  // Placas flotantes de Acrílico CMYK (Cian, Magenta, Amarillo, Key/Navy)
-  const plateGeo = new THREE.BoxGeometry(2.35, 1.45, 0.11);
-  const platesConfig = [
-    { color: 0x0ea5e9, emissive: 0x0369a1, z: 0.72, x: -0.22, y: 0.14 },  // Cian
-    { color: 0xec4899, emissive: 0x831843, z: 0.24, x: -0.07, y: 0.04 },  // Magenta
-    { color: 0xf97316, emissive: 0x9a3412, z: -0.24, x: 0.09, y: -0.05 }, // Naranja/Amarillo
-    { color: 0x1e293b, emissive: 0x0f172a, z: -0.72, x: 0.24, y: -0.14 }  // Base Acrílico Oscuro
-  ];
+        <!-- RIEL Y CABEZAL DE IMPRESIÓN CMYK EN MOVIMIENTO -->
+        <div class="cmyk-print-rail pointer-events-none absolute left-0 right-0 z-30 -translate-y-1/2">
+          <!-- Haz láser / curado UV -->
+          <div class="w-full h-[2px] bg-gradient-to-r from-sky-400 via-pink-500 to-yellow-400 shadow-[0_0_12px_rgba(14,165,233,0.95)]"></div>
+          <!-- Carro con 4 inyectores CMYK -->
+          <div class="cmyk-carriage mx-auto -mt-3 w-20 h-5 rounded-md bg-slate-900 border border-slate-600 shadow-lg flex items-center justify-center gap-1 px-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#00AEEF] shadow-[0_0_6px_#00AEEF]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#EC008C] shadow-[0_0_6px_#EC008C]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FFF200] shadow-[0_0_6px_#FFF200]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-200 border border-slate-950"></span>
+          </div>
+        </div>
+      </div>
 
-  const plates = platesConfig.map((cfg) => {
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: cfg.color,
-      emissive: cfg.emissive,
-      emissiveIntensity: 0.35,
-      roughness: 0.18,
-      metalness: 0.25,
-      transparent: true,
-      opacity: 0.84
+      <!-- Pie interactivo de tintas CMYK -->
+      <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between text-[10px] font-bold">
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-[#00AEEF]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#EC008C]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#FFF200]"></span>
+          <span class="w-2 h-2 rounded-full bg-white"></span>
+          <span class="ml-1">Alta Precisión Offset &amp; UV</span>
+        </div>
+        <span class="hidden sm:inline-block px-2 py-1 rounded-lg bg-slate-900/85 border border-slate-700/70 text-sky-300 font-mono">
+          CALI · 300 DPI
+        </span>
+      </div>
+    </div>
+  `;
+
+  // Inclinación 3D suave al mover el cursor sobre la tarjeta
+  const tiltCard = document.getElementById("cmyk-tilt-card");
+  if (tiltCard) {
+    container.addEventListener("pointermove", (e) => {
+      const rect = container.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) - 0.5;
+      const ny = ((e.clientY - rect.top) / rect.height) - 0.5;
+      tiltCard.style.transform = `perspective(800px) rotateY(${nx * 18}deg) rotateX(${-ny * 14}deg)`;
     });
-    const mesh = new THREE.Mesh(plateGeo, mat);
-    mesh.position.set(cfg.x, cfg.y, cfg.z);
-
-    // Borde brillante estilo corte láser CNC / Neón LED
-    const edges = new THREE.EdgesGeometry(plateGeo);
-    const lineMat = new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.9 });
-    const wireframe = new THREE.LineSegments(edges, lineMat);
-    mesh.add(wireframe);
-
-    group.add(mesh);
-    return { mesh, baseZ: cfg.z, baseY: cfg.y };
-  });
-
-  // Aro Neón LED perimetral
-  const ringGeo = new THREE.TorusGeometry(2.1, 0.032, 16, 90);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 });
-  const neonRing = new THREE.Mesh(ringGeo, ringMat);
-  neonRing.rotation.x = Math.PI * 0.38;
-  neonRing.rotation.y = Math.PI * 0.12;
-  group.add(neonRing);
-
-  // Partículas sutiles CMYK
-  const particlesCount = 90;
-  const positions = new Float32Array(particlesCount * 3);
-  for (let i = 0; i < particlesCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 8;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 5;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 4;
-  }
-  const particleGeo = new THREE.BufferGeometry();
-  particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const particleMat = new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.055, transparent: true, opacity: 0.65 });
-  const particles = new THREE.Points(particleGeo, particleMat);
-  scene.add(particles);
-
-  // Interacción con el cursor / toque
-  let targetRotX = 0.18;
-  let targetRotY = -0.32;
-
-  container.addEventListener("pointermove", (e) => {
-    const rect = container.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    targetRotY = nx * 0.65;
-    targetRotX = ny * 0.42;
-  });
-
-  container.addEventListener("pointerleave", () => {
-    targetRotX = 0.18;
-    targetRotY = -0.32;
-  });
-
-  // Responsive Resize
-  const onResize = () => {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  };
-  window.addEventListener("resize", onResize);
-
-  // Bucle de animación (se pausa si el bloque sale de pantalla)
-  let clock = new THREE.Clock();
-  let isVisible = true;
-  if ("IntersectionObserver" in window) {
-    const visObs = new IntersectionObserver((entries) => {
-      isVisible = entries[0]?.isIntersecting ?? true;
-    }, { threshold: 0.05 });
-    visObs.observe(container);
-  }
-
-  function animate() {
-    requestAnimationFrame(animate);
-    if (!isVisible) return;
-
-    const t = clock.getElapsedTime();
-    group.rotation.y += (targetRotY + Math.sin(t * 0.55) * 0.12 - group.rotation.y) * 0.06;
-    group.rotation.x += (targetRotX + Math.cos(t * 0.45) * 0.06 - group.rotation.x) * 0.06;
-
-    plates.forEach((p, i) => {
-      p.mesh.position.y = p.baseY + Math.sin(t * 1.4 + i * 0.7) * 0.05;
+    container.addEventListener("pointerleave", () => {
+      tiltCard.style.transform = "perspective(800px) rotateY(0deg) rotateX(0deg)";
     });
-
-    neonRing.rotation.z = t * 0.35;
-    particles.rotation.y = t * 0.06;
-
-    renderer.render(scene, camera);
-  }
-  animate();
-}
-
-function switchHeroView(mode) {
-  const view3D = document.getElementById("hero-3d-stage");
-  const viewPhoto = document.getElementById("hero-photo-stage");
-  const btn3D = document.getElementById("btn-hero-3d");
-  const btnPhoto = document.getElementById("btn-hero-photo");
-  if (!view3D || !viewPhoto) return;
-
-  if (mode === "photo") {
-    view3D.classList.add("hidden");
-    viewPhoto.classList.remove("hidden");
-    btnPhoto?.classList.add("bg-sky-600", "text-white");
-    btnPhoto?.classList.remove("text-slate-300", "hover:text-white");
-    btn3D?.classList.remove("bg-sky-600", "text-white");
-    btn3D?.classList.add("text-slate-300", "hover:text-white");
-  } else {
-    viewPhoto.classList.add("hidden");
-    view3D.classList.remove("hidden");
-    btn3D?.classList.add("bg-sky-600", "text-white");
-    btn3D?.classList.remove("text-slate-300", "hover:text-white");
-    btnPhoto?.classList.remove("bg-sky-600", "text-white");
-    btnPhoto?.classList.add("text-slate-300", "hover:text-white");
   }
 }
-
 /* ==========================================================================
    2. MENÚ MÓVIL & PESTAÑAS DE SERVICIOS
    ========================================================================== */
