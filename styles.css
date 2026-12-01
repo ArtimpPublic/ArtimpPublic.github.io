@@ -89,3 +89,72 @@ h1, h2, h3, h4 {
 .tab-fade-in {
   animation: fadeSlideUp 0.28s ease-out forwards;
 }
+/* ==========================================================================
+   ANIMACIÓN GRÁFICA: ESTUDIO DE IMPRESIÓN CMYK EN VIVO
+   ========================================================================== */
+.cmyk-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.cmyk-tilt-wrapper {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+/* Revelado sincronizado de la pieza impresa a todo color */
+@keyframes cmykPrintReveal {
+  0%, 10% { clip-path: inset(0 0 100% 0); }
+  62%, 88% { clip-path: inset(0 0 0% 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+
+/* Desplazamiento vertical del riel de impresión */
+@keyframes cmykRailSweep {
+  0%, 10% { top: 0%; opacity: 1; }
+  62% { top: 100%; opacity: 1; }
+  68%, 95% { top: 100%; opacity: 0; }
+  100% { top: 0%; opacity: 0; }
+}
+
+/* Oscilación horizontal del cabezal (simula pasadas de tinta) */
+@keyframes cmykCarriagePass {
+  0%, 100% { transform: translateX(-54px); }
+  50% { transform: translateX(54px); }
+}
+
+/* Destello de Brillo UV al terminar de imprimir */
+@keyframes uvGlossSweep {
+  0%, 64% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+  74% { opacity: 0.75; }
+  84%, 100% { transform: translateX(220%) skewX(-24deg); opacity: 0; }
+}
+
+/* Flotación del lápiz de diseño */
+@keyframes pencilFloat {
+  0%, 100% { transform: translateY(0px) rotate(-14deg); }
+  50% { transform: translateY(-6px) rotate(-8deg); }
+}
+
+.cmyk-printed-layer {
+  animation: cmykPrintReveal 5.8s ease-in-out infinite;
+}
+
+.cmyk-print-rail {
+  animation: cmykRailSweep 5.8s ease-in-out infinite;
+}
+
+.cmyk-carriage {
+  animation: cmykCarriagePass 0.9s ease-in-out infinite;
+}
+
+.cmyk-uv-gloss {
+  animation: uvGlossSweep 5.8s ease-in-out infinite;
+}
+
+.cmyk-pencil-float {
+  animation: pencilFloat 3.2s ease-in-out infinite;
+}
