@@ -69,19 +69,30 @@
     }
 
     .artimp-bar {
-      background: rgba(8, 13, 26, 0.92);
-      border-bottom: 1px solid rgba(0,229,255,0.28);
-      padding: 9px 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       position: sticky;
       top: 0;
       z-index: 60;
       backdrop-filter: blur(14px);
     }
+    .artimp-bar-links {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+    .artimp-bar-links a:hover { color: #38bdf8; }
+    @media (min-width: 640px) { .artimp-bar-links { display: flex; } }
     .artimp-brand-mini {
       display: flex;
       align-items: center;
@@ -89,19 +100,26 @@
       min-width: 0;
     }
     .artimp-brand-mini img {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       flex-shrink: 0;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
     }
     .artimp-bar a.cta-mini {
-      background: linear-gradient(135deg, #ffe07d, #f5b81d);
-      color: #090c14;
+      background: #f97316;
+      color: #ffffff;
       font-weight: 800;
-      padding: 7px 13px;
-      border-radius: 999px;
+      padding: 8px 14px;
+      border-radius: 10px;
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .artimp-bar a.cta-mini:hover {
+      background: #ea580c;
+      transform: translateY(-1px);
     }
 
     .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px; }
@@ -332,10 +350,15 @@
 <body>
   <div class="artimp-bar">
     <a class="artimp-brand-mini" href="index.html">
-      <img src="assets/artimp-logo-circle.png" alt="Logotipo Oficial ARTIMP Publicidad Cali" width="30" height="30" />
-      <span><strong>ARTIMP</strong> · Demo Menú Digital QR</span>
+      <img src="assets/artimp-logo-circle.webp" alt="Logotipo Oficial ARTIMP Publicidad Cali" width="32" height="32" />
+      <span><strong style="color:#fff">ARTIMP</strong> <span style="color:#38bdf8;font-weight:700">· CALI</span></span>
     </a>
-    <a class="cta-mini" href="https://wa.me/573167283557?text=%C2%A1Hola%20ARTIMP!%20Prob%C3%A9%20la%20demo%20del%20Men%C3%BA%20Digital%20QR%20y%20quiero%20cotizar%20uno%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar mi menú</a>
+    <div class="artimp-bar-links">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo Real</a>
+      <a href="index.html#reels">Reels</a>
+    </div>
+    <a class="cta-mini" href="https://wa.me/573167283557?text=%C2%A1Hola%20ARTIMP!%20Prob%C3%A9%20la%20demo%20del%20Men%C3%BA%20Digital%20QR%20y%20quiero%20cotizar%20uno%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar Mi Menú QR →</a>
   </div>
 
   <main class="wrap">
@@ -372,10 +395,12 @@
     <div class="menu-list" id="menuList"></div>
 
     <footer class="demo-footer">
-      <img src="assets/artimp-logo-circle.png" alt="ARTIMP · El Arte de la Impresión Cali" width="64" height="64" loading="lazy" />
+      <img src="assets/artimp-logo-circle.webp" alt="ARTIMP · El Arte de la Impresión Cali" width="64" height="64" loading="lazy" />
       <p><strong style="color:#fff">Tecnología Menú QR por ARTIMP · El Arte de la Impresión</strong><br/>Adaptamos este sistema a restaurantes, cafés, barberías, spas y tiendas en Cali y toda Colombia.</p>
       <div class="demo-socials">
-        <a href="https://www.youtube.com/@artimppublicidad164" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="index.html#reels">Reels</a>
         <a href="https://www.instagram.com/artimp.cali/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.facebook.com/artimp.cali" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>

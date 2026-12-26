@@ -183,6 +183,94 @@ function loadThreeJsDeferred() {
   }
 }
 /* ==========================================================================
+   1B. SWITCH DEL HERO: ESTUDIO CMYK / TALLER REAL / NOCHE LED
+   ========================================================================== */
+function switchHeroView(mode) {
+  const modes = {
+    "3d": { stage: "hero-3d-stage", btn: "btn-hero-3d" },
+    photo: { stage: "hero-photo-stage", btn: "btn-hero-photo" },
+    led: { stage: "hero-led-stage", btn: "btn-hero-led" }
+  };
+  Object.entries(modes).forEach(([key, cfg]) => {
+    const stageEl = document.getElementById(cfg.stage);
+    const btnEl = document.getElementById(cfg.btn);
+    const active = key === mode;
+    if (stageEl) stageEl.classList.toggle("hidden", !active);
+    if (btnEl) {
+      btnEl.classList.toggle("bg-sky-600", active);
+      btnEl.classList.toggle("text-white", active);
+      btnEl.classList.toggle("text-slate-300", !active);
+    }
+  });
+}
+
+/* ==========================================================================
+   1C. SIMULADOR DÍA VS. NOCHE LED (TAB AVISOS 3D)
+   ========================================================================== */
+function initLedSimulator() {
+  const stage = document.getElementById("led-sim-stage");
+  const slider = document.getElementById("led-night-slider");
+  const status = document.getElementById("led-sim-status");
+  const btnDay = document.getElementById("btn-led-day");
+  const btnNight = document.getElementById("btn-led-night");
+  if (!stage || !slider) return;
+
+  const applyLevel = (val) => {
+    const pct = Math.max(0, Math.min(100, Number(val)));
+    stage.style.setProperty("--night-level", (pct / 100).toFixed(2));
+    slider.value = String(pct);
+    if (status) {
+      status.textContent = pct < 35
+        ? `☀️ Luz de Día · ${pct}%`
+        : pct < 68
+          ? `🌆 Atardecer · ${pct}%`
+          : `🌙 Noche LED · ${pct}%`;
+    }
+    if (btnDay && btnNight) {
+      const isNight = pct >= 50;
+      btnNight.classList.toggle("bg-sky-600", isNight);
+      btnNight.classList.toggle("text-white", isNight);
+      btnNight.classList.toggle("bg-slate-800", !isNight);
+      btnDay.classList.toggle("bg-amber-400", !isNight);
+      btnDay.classList.toggle("text-slate-950", !isNight);
+      btnDay.classList.toggle("bg-slate-800", isNight);
+      btnDay.classList.toggle("text-amber-300", isNight);
+    }
+  };
+
+  slider.addEventListener("input", (e) => applyLevel(e.target.value));
+  if (btnDay) btnDay.addEventListener("click", () => applyLevel(10));
+  if (btnNight) btnNight.addEventListener("click", () => applyLevel(90));
+  applyLevel(slider.value);
+}
+
+/* ==========================================================================
+   1D. INSPECTOR TÁCTIL 3D: RESERVA BRILLO UV & FOIL DORADO (TAB LITOGRAFÍA)
+   ========================================================================== */
+function initUvCardInspector() {
+  const card = document.getElementById("uv-inspector-card");
+  if (!card) return;
+
+  const updateTilt = (clientX, clientY) => {
+    const rect = card.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    card.style.setProperty("--uv-x", `${(px * 100).toFixed(1)}%`);
+    card.style.setProperty("--uv-y", `${(py * 100).toFixed(1)}%`);
+    card.style.setProperty("--uv-ry", `${((px - 0.5) * 18).toFixed(2)}deg`);
+    card.style.setProperty("--uv-rx", `${((0.5 - py) * 14).toFixed(2)}deg`);
+  };
+
+  card.addEventListener("pointermove", (e) => updateTilt(e.clientX, e.clientY));
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--uv-x", "35%");
+    card.style.setProperty("--uv-y", "30%");
+    card.style.setProperty("--uv-ry", "0deg");
+    card.style.setProperty("--uv-rx", "0deg");
+  });
+}
+
+/* ==========================================================================
    2. MENÚ MÓVIL & PESTAÑAS DE SERVICIOS
    ========================================================================== */
 function toggleMobileDrawer(force) {
@@ -400,12 +488,23 @@ function toggleProductChip(btn, productName) {
   updateCotizadorPreview();
 }
 
+function computeCotizadorEta(items) {
+  if (items.length === 0) return "A confirmar según especificaciones";
+  if (items.includes("Avisos 3D / Fachada")) return "5 a 10 días hábiles (según medidas y montaje)";
+  if (items.includes("Página Web Comercial")) return "5 a 8 días hábiles (entrega online)";
+  if (items.includes("Stickers, Empaques y Bolsas") || items.includes("Volantes y Papelería")) return "3 a 6 días hábiles";
+  if (items.includes("Videos & Reels Comerciales")) return "2 a 5 días hábiles por pieza";
+  if (items.includes("Menú Digital QR") || items.includes("Hablador Nequi & Google")) return "1 a 3 días hábiles";
+  return "2 a 5 días hábiles aprox.";
+}
+
 function buildCotizadorMessage() {
   const selectedRadio = document.querySelector('input[name="cotiz-linea"]:checked');
   const linea = selectedRadio ? selectedRadio.value : "Comercial Estándar";
   const nombre = document.getElementById("cotiz-nombre")?.value.trim() || "Por confirmar";
   const ciudad = document.getElementById("cotiz-ciudad")?.value.trim() || "Cali";
   const detalles = document.getElementById("cotiz-detalles")?.value.trim() || "Por definir con asesor";
+  const eta = computeCotizadorEta(selectedProducts);
 
   const productosStr = selectedProducts.length > 0
     ? selectedProducts.map((p) => `  • ${p}`).join("\n")
@@ -416,7 +515,8 @@ function buildCotizadorMessage() {
     `-----------------------------------------\n` +
     `*Negocio / Cliente:* ${nombre}\n` +
     `*Ubicación:* ${ciudad}\n` +
-    `*Línea Seleccionada:* ${linea}\n\n` +
+    `*Línea Seleccionada:* ${linea}\n` +
+    `*Tiempo estimado ref.:* ${eta}\n\n` +
     `*Productos de Interés:*\n${productosStr}\n\n` +
     `*Detalles / Medidas:* ${detalles}\n` +
     `-----------------------------------------\n` +
@@ -427,6 +527,55 @@ function buildCotizadorMessage() {
 function updateCotizadorPreview() {
   const preview = document.getElementById("whatsapp-message-preview");
   if (preview) preview.innerText = buildCotizadorMessage();
+  const etaBadge = document.getElementById("cotiz-eta-badge");
+  if (etaBadge) {
+    const etaText = computeCotizadorEta(selectedProducts);
+    etaBadge.innerHTML = `<span class="material-symbols-outlined text-sky-600 text-[18px] shrink-0">schedule</span><span><strong>Tiempo estimado:</strong> ${etaText}</span>`;
+  }
+}
+
+const QUOTE_COMBOS = {
+  inauguracion: {
+    linea: "Premium Corporativa",
+    productos: ["Diseño de Logotipo / Marca", "Avisos 3D / Fachada", "Tarjetas Brillo UV / QR", "Volantes y Papelería"]
+  },
+  restaurante: {
+    linea: "Híbrida Físico + Web",
+    productos: ["Menú Digital QR", "Hablador Nequi & Google", "Volantes y Papelería"]
+  },
+  digital360: {
+    linea: "Híbrida Físico + Web",
+    productos: ["Página Web Comercial", "Videos & Reels Comerciales", "Tarjetas Brillo UV / QR"]
+  }
+};
+
+function applyQuoteCombo(comboKey) {
+  const combo = QUOTE_COMBOS[comboKey];
+  if (!combo) return;
+
+  const radio = document.querySelector(`input[name="cotiz-linea"][value="${combo.linea}"]`);
+  if (radio) radio.checked = true;
+
+  selectedProducts = [];
+  document.querySelectorAll(".product-chip").forEach((chip) => {
+    const prod = chip.getAttribute("data-prod");
+    const shouldSelect = combo.productos.includes(prod);
+    if (shouldSelect) {
+      selectedProducts.push(prod);
+      chip.classList.add("bg-sky-600", "text-white", "border-sky-600");
+      chip.classList.remove("bg-white", "text-slate-700", "border-slate-200");
+    } else {
+      chip.classList.remove("bg-sky-600", "text-white", "border-sky-600");
+      chip.classList.add("bg-white", "text-slate-700", "border-slate-200");
+    }
+  });
+
+  updateCotizadorPreview();
+  const card = document.getElementById("cotizador-card");
+  if (card) {
+    card.classList.add("ring-2", "ring-sky-400", "rounded-3xl");
+    setTimeout(() => card.classList.remove("ring-2", "ring-sky-400"), 1200);
+  }
 }
 
 function prefillCotizador(selection) {
@@ -467,11 +616,245 @@ function toggleFaq(id) {
   }
 }
 
+/* ==========================================================================
+   8. GALERÍA NATIVA DE REELS FB & IG + MODAL VERTICAL STORIES 9:16
+   ========================================================================== */
+let artimpReelsStore = [];
+let artimpReelsFbUrl = "https://www.facebook.com/artimp.cali/reels/";
+let artimpReelsIgUrl = "https://www.instagram.com/artimp.cali/reels/";
+let activeStoryIndex = -1;
+
+function openReelStoryModal(index) {
+  if (!Array.isArray(artimpReelsStore) || artimpReelsStore.length === 0) return;
+  const safeIdx = ((index % artimpReelsStore.length) + artimpReelsStore.length) % artimpReelsStore.length;
+  activeStoryIndex = safeIdx;
+  const r = artimpReelsStore[safeIdx];
+  const modal = document.getElementById("reel-story-modal");
+  if (!modal || !r) return;
+
+  const img = document.getElementById("story-img");
+  if (img) {
+    img.classList.remove("story-ken-burns");
+    img.src = r.thumb;
+    img.alt = `${r.title} — ARTIMP Cali`;
+    void img.offsetWidth;
+    img.classList.add("story-ken-burns");
+  }
+  const cat = document.getElementById("story-cat");
+  const date = document.getElementById("story-date");
+  const title = document.getElementById("story-title");
+  const hook = document.getElementById("story-hook");
+  const waBtn = document.getElementById("story-wa-btn");
+  const fbBtn = document.getElementById("story-fb-btn");
+  const igBtn = document.getElementById("story-ig-btn");
+  const bars = document.getElementById("story-progress-bars");
+
+  if (cat) cat.textContent = r.categoryLabel || "Reel";
+  if (date) date.textContent = r.date || "";
+  if (title) title.textContent = r.title || "";
+  if (hook) hook.textContent = r.hook || "";
+  if (waBtn) {
+    waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(r.waText || `¡Hola ARTIMP! Vi el Reel "${r.title}" y quiero cotizar.`)}`;
+  }
+  if (fbBtn) fbBtn.href = artimpReelsFbUrl;
+  if (igBtn) igBtn.href = artimpReelsIgUrl;
+  if (bars) {
+    bars.innerHTML = artimpReelsStore.map((_, i) =>
+      `<span class="h-1 flex-1 rounded-full ${i === safeIdx ? "bg-sky-400" : i < safeIdx ? "bg-white/70" : "bg-white/25"}"></span>`
+    ).join("");
+  }
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeReelStoryModal() {
+  const modal = document.getElementById("reel-story-modal");
+  if (modal) modal.classList.add("hidden");
+  document.body.style.overflow = "";
+  activeStoryIndex = -1;
+}
+
+function stepReelStory(delta) {
+  if (activeStoryIndex === -1 || artimpReelsStore.length === 0) return;
+  openReelStoryModal(activeStoryIndex + delta);
+}
+
+function initNativeReelsGallery() {
+  const reelsGrid = document.getElementById("reelsGrid");
+  const reelFilterBtns = document.querySelectorAll(".reel-filter-btn");
+  const toggleMoreBtn = document.getElementById("reelsToggleMore");
+  const storyModal = document.getElementById("reel-story-modal");
+  if (!reelsGrid) return;
+
+  let activeCat = "all";
+  let showAll = false;
+  const INITIAL_LIMIT = 8;
+
+  if (storyModal) {
+    storyModal.addEventListener("click", (e) => {
+      if (e.target === storyModal) closeReelStoryModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (activeStoryIndex === -1) return;
+      if (e.key === "Escape") closeReelStoryModal();
+      if (e.key === "ArrowLeft") stepReelStory(-1);
+      if (e.key === "ArrowRight") stepReelStory(1);
+    });
+  }
+
+  const renderReels = () => {
+    const filtered = activeCat === "all"
+      ? artimpReelsStore
+      : artimpReelsStore.filter((r) => r.category === activeCat);
+    const visible = showAll || activeCat !== "all" ? filtered : filtered.slice(0, INITIAL_LIMIT);
+
+    if (toggleMoreBtn) {
+      const shouldShowBtn = activeCat === "all" && filtered.length > INITIAL_LIMIT;
+      toggleMoreBtn.classList.toggle("hidden", !shouldShowBtn);
+      toggleMoreBtn.textContent = showAll ? "Mostrar menos" : `Ver los ${filtered.length} Reels`;
+    }
+
+    reelsGrid.innerHTML = visible.map((r) => {
+      const globalIdx = artimpReelsStore.indexOf(r);
+      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(r.waText || `¡Hola ARTIMP! Vi el Reel "${r.title}" y quiero cotizar.`)}`;
+      return `
+        <article class="spotlight-card group rounded-2xl bg-brand-cardNavy border border-slate-700/80 hover:border-sky-400/60 overflow-hidden flex flex-col shadow-xl transition-all">
+          <button type="button" onclick="openReelStoryModal(${globalIdx})" class="relative block w-full text-left aspect-[9/16] bg-brand-darker overflow-hidden" aria-label="Abrir vista previa de Reel: ${r.title}">
+            <img src="${r.thumb}" alt="${r.title} — ARTIMP Cali" loading="lazy" width="540" height="960" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/20 to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm border border-white/15 text-[10px] font-bold uppercase tracking-wider text-slate-100">${r.categoryLabel}</span>
+            <span class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-slate-950/65 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white group-hover:bg-sky-500 transition-colors">
+              <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+            </span>
+            <div class="absolute bottom-0 inset-x-0 p-3 space-y-1">
+              <div class="text-[10.5px] font-mono text-slate-300">${r.date}</div>
+              <h3 class="font-heading text-[13.5px] sm:text-[14.5px] leading-snug font-bold text-white line-clamp-2">${r.title}</h3>
+            </div>
+          </button>
+          <div class="relative z-10 p-3 flex flex-col gap-2.5 flex-1 justify-between">
+            <p class="text-[12px] text-slate-300 leading-snug line-clamp-2">${r.hook}</p>
+            <div class="flex items-center gap-1.5 pt-1">
+              <a href="${artimpReelsFbUrl}" target="_blank" rel="noopener noreferrer" title="Ver en Facebook" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 hover:bg-sky-500 hover:text-white text-[11px] font-bold uppercase transition-colors">FB</a>
+              <a href="${artimpReelsIgUrl}" target="_blank" rel="noopener noreferrer" title="Ver en Instagram" class="px-2.5 py-1.5 rounded-lg bg-pink-500/15 text-pink-300 hover:bg-pink-500 hover:text-white text-[11px] font-bold uppercase transition-colors">IG</a>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="ml-auto px-2.5 py-1.5 rounded-lg bg-[#25D366]/15 text-[#25D366] hover:bg-[#25D366] hover:text-slate-950 text-[11px] font-bold uppercase transition-colors">Cotizar</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  };
+
+  const setFilterStyles = (activeBtn) => {
+    reelFilterBtns.forEach((b) => {
+      const isOn = b === activeBtn;
+      b.classList.toggle("bg-sky-500", isOn);
+      b.classList.toggle("text-white", isOn);
+      b.classList.toggle("border-sky-400", isOn);
+      b.classList.toggle("bg-brand-cardNavy", !isOn);
+      b.classList.toggle("text-slate-300", !isOn);
+      b.classList.toggle("border-slate-700", !isOn);
+    });
+  };
+
+  reelFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.reelFilter || "all";
+      setFilterStyles(btn);
+      renderReels();
+    });
+  });
+
+  if (toggleMoreBtn) {
+    toggleMoreBtn.addEventListener("click", () => {
+      showAll = !showAll;
+      renderReels();
+    });
+  }
+
+  fetch("reels-data.json")
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
+    .then((data) => {
+      artimpReelsStore = Array.isArray(data.reels) ? data.reels : [];
+      if (data.facebookReelsUrl) artimpReelsFbUrl = data.facebookReelsUrl;
+      if (data.instagramReelsUrl) artimpReelsIgUrl = data.instagramReelsUrl;
+      renderReels();
+    })
+    .catch(() => {
+      reelsGrid.innerHTML = `<p class="col-span-full text-center text-slate-300 text-sm">Visita nuestros Reels directamente en <a href="${artimpReelsFbUrl}" class="text-sky-400 underline" target="_blank" rel="noopener noreferrer">Facebook</a> o <a href="${artimpReelsIgUrl}" class="text-pink-400 underline" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>`;
+    });
+}
+
+/* ==========================================================================
+   9. SCROLL PROGRESS BAR, SCROLLSPY, REVEAL & CURSOR SPOTLIGHT
+   ========================================================================== */
+function initScrollProgressAndSpy() {
+  const bar = document.getElementById("scroll-progress-bar");
+  const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (bar) {
+      bar.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100).toFixed(2)}%`;
+    }
+
+    if (sections.length > 0) {
+      const y = window.scrollY + 140;
+      let activeId = "";
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) activeId = sec.id;
+      }
+      navLinks.forEach((a) => {
+        a.classList.toggle("nav-active", activeId && a.getAttribute("href") === `#${activeId}`);
+      });
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Delegated cursor spotlight on dark cards
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".spotlight-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--spot-x", `${(e.clientX - rect.left).toFixed(0)}px`);
+    card.style.setProperty("--spot-y", `${(e.clientY - rect.top).toFixed(0)}px`);
+  }, { passive: true });
+
+  // Safe scroll reveal
+  const revealEls = document.querySelectorAll("main section > div");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-ready");
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: "0px 0px -20px 0px" });
+    revealEls.forEach((el, idx) => {
+      el.classList.add("reveal-up");
+      if (idx < 2) el.classList.add("is-visible");
+      revObs.observe(el);
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   loadThreeJsDeferred();
+  initLedSimulator();
+  initUvCardInspector();
   renderFeaturedShowcase();
   selectVideoProject(0, false);
   updateCotizadorPreview();
+  initNativeReelsGallery();
+  initScrollProgressAndSpy();
 
   const floatBtn = document.getElementById("wa-float-btn");
   const cotiz = document.getElementById("cotizador-section");

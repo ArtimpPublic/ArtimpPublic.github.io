@@ -36,30 +36,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              navy: "#0F172A",
-              darker: "#090D16",
-              cardNavy: "#1E293B",
-              cyan: "#0284C7",
-              cyanLight: "#0EA5E9",
-              orange: "#F97316",
-              orangeHover: "#EA580C"
-            }
-          },
-          fontFamily: {
-            sans: ['"Inter"', '"Plus Jakarta Sans"', 'sans-serif'],
-            heading: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="tailwind.min.css" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Structured Data: LocalBusiness + OfferCatalog + WebSite + FAQPage -->
@@ -143,6 +120,14 @@
                 "name": "Menús Digitales QR y Diseño de Páginas Web Comerciales",
                 "description": "Catálogos y menús interactivos con carrito a WhatsApp y páginas web rápidas sin mensualidades ni comisiones."
               }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Producción de Reels y Videos Publicitarios 9:16 en Cali",
+                "description": "Creación de Reels comerciales, anuncios verticales con gancho de 3 segundos, locución profesional y motion graphics para Instagram, Facebook, TikTok y WhatsApp."
+              }
             }
           ]
         },
@@ -205,6 +190,7 @@
 </head>
 
 <body class="bg-white font-sans text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+  <div id="scroll-progress-bar" aria-hidden="true" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-sky-400 via-cyan-300 to-orange-500 z-[60] w-0 pointer-events-none"></div>
 
   <!-- =========================================================================
        1. HEADER FIJO LUMINOSO (STICKY NAVIGATION + DRAWER MÓVIL)
@@ -215,7 +201,9 @@
         <img
           alt="Logotipo Oficial ARTIMP Publicidad Cali"
           class="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover ring-2 ring-sky-500/30 shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0"
-          src="assets/artimp-logo-circle.png"
+          src="assets/artimp-logo-circle.webp"
+          width="44"
+          height="44"
         />
         <div class="flex flex-col min-w-0">
           <span class="font-heading font-extrabold text-lg sm:text-xl leading-tight tracking-tight text-slate-900 flex items-center gap-1.5">
@@ -232,6 +220,7 @@
         <a class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-100 transition-colors flex items-center gap-1.5" href="#proyectos-video">
           <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Videos
         </a>
+        <a class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-100 transition-colors" href="#reels">Reels</a>
         <a class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-100 transition-colors" href="#demo-qr-section">Demo QR</a>
         <a class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-100 transition-colors" href="catalogo.html">Catálogo Real</a>
         <a class="px-3 py-2 rounded-lg hover:text-sky-600 hover:bg-slate-100 transition-colors" href="#diseno-web">Diseño Web</a>
@@ -264,8 +253,9 @@
 
     <!-- Drawer Móvil -->
     <div id="mobile-drawer" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-1.5 shadow-xl">
-      <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="#servicios-tabs">01 · Nuestras 4 Líneas de Producción</a>
+      <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="#servicios-tabs">01 · Nuestras 5 Líneas de Producción</a>
       <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="#proyectos-video">02 · Videos de Proyectos en Acción</a>
+      <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="#reels">02B · Reels Facebook &amp; Instagram</a>
       <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="#demo-qr-section">03 · Probar Demo Menú Digital QR</a>
       <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="catalogo.html">04 · Catálogo Fotográfico Real (20 Fotos)</a>
       <a onclick="toggleMobileDrawer(false)" class="block py-2.5 px-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100" href="#diseno-web">05 · Diseño de Páginas Web</a>
@@ -336,56 +326,87 @@
               <div class="absolute -top-24 -right-24 w-56 h-56 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
               <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-              <!-- Barra superior con Selector 3D / Foto Real -->
-              <div class="flex items-center justify-between pb-3 border-b border-slate-700/70 relative z-10 gap-2">
+              <!-- Barra superior con Selector 3 Modos: Estudio CMYK / Taller Real / Noche LED -->
+              <div class="flex items-center justify-between pb-3 border-b border-slate-700/70 relative z-10 gap-2 flex-wrap">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                  <span class="text-[11px] font-bold text-slate-200 uppercase truncate">Atelier ARTIMP · Cali</span>
+                  <span class="text-[11px] font-bold text-slate-200 uppercase truncate">Atelier ARTIMP</span>
                 </div>
-                <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-700 shrink-0">
-                  <button type="button" id="btn-hero-3d" onclick="switchHeroView('3d')" class="px-2.5 py-1 rounded-md bg-sky-600 text-white text-[10px] font-bold uppercase transition-colors">
-                    Vista 3D
+                <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-700 shrink-0" role="tablist" aria-label="Modos de vista previa">
+                  <button type="button" id="btn-hero-3d" onclick="switchHeroView('3d')" class="px-2 py-1 rounded-md bg-sky-600 text-white text-[10px] font-bold uppercase transition-colors">
+                    Estudio CMYK
                   </button>
-                  <button type="button" id="btn-hero-photo" onclick="switchHeroView('photo')" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white text-[10px] font-bold uppercase transition-colors">
+                  <button type="button" id="btn-hero-photo" onclick="switchHeroView('photo')" class="px-2 py-1 rounded-md text-slate-300 hover:text-white text-[10px] font-bold uppercase transition-colors">
                     Taller Real
                   </button>
+                  <button type="button" id="btn-hero-led" onclick="switchHeroView('led')" class="px-2 py-1 rounded-md text-slate-300 hover:text-white text-[10px] font-bold uppercase transition-colors">
+                    Noche LED
+                  </button>
                 </div>
               </div>
 
-              <!-- Escenario 3D Interactivo (Three.js) -->
+              <!-- Escenario 1: Estudio CMYK Interactivo -->
               <div id="hero-3d-stage" class="relative w-full h-[290px] sm:h-[310px] rounded-2xl overflow-hidden bg-gradient-to-b from-slate-950 to-brand-darker border border-slate-800 my-3 shadow-inner">
                 <div id="hero-3d-loader" class="absolute inset-0 flex items-center justify-center text-xs text-slate-400 font-medium">
-                  Cargando visor 3D...
-                </div>
-                <div class="absolute top-3 left-3 pointer-events-none z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md border border-slate-700/70 text-[10px] font-semibold text-slate-300">
-                  <span class="material-symbols-outlined text-[14px] text-sky-400 animate-pulse">touch_app</span>
-                  <span>Mueve el cursor sobre las capas</span>
-                </div>
-                <div class="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap gap-1.5 pointer-events-none">
-                  <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/90 border border-sky-400/40 text-[10px] font-bold text-sky-300 uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> CAPAS CMYK
-                  </span>
-                  <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/90 border border-cyan-400/40 text-[10px] font-bold text-cyan-200 uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> ACRÍLICO 3D CNC
-                  </span>
-                  <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/90 border border-orange-400/40 text-[10px] font-bold text-orange-300 uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span> NEÓN LED
-                  </span>
+                  Iniciando estudio CMYK...
                 </div>
               </div>
 
-              <!-- Escenario Alterno: Foto Real del Taller -->
+              <!-- Escenario 2: Foto Real del Taller + Hotspots interactivos -->
               <div id="hero-photo-stage" class="hidden relative w-full h-[290px] sm:h-[310px] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 my-3">
                 <img
                   alt="Taller ARTIMP Cali — Rótulo Acrílico 3D LED, Tarjetas Brillo UV y Hablador Escanea y Paga Nequi/Daviplata"
                   class="w-full h-full object-cover"
-                  fetchpriority="high"
-                  src="assets/atelier-artimp.jpg"
+                  loading="lazy"
+                  src="assets/atelier-artimp.webp"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/20 pointer-events-none"></div>
+
+                <!-- Hotspot 1: Aviso 3D LED -->
+                <button type="button" onclick="prefillCotizador('Avisos 3D / Fachada')" class="hero-hotspot absolute top-[18%] left-[12%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-sky-400/70 text-[10px] font-bold text-white shadow-lg">
+                  <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                  <span>Aviso 3D LED</span>
+                </button>
+
+                <!-- Hotspot 2: Tarjetas UV -->
+                <button type="button" onclick="prefillCotizador('Tarjetas Brillo UV / QR')" class="hero-hotspot absolute top-[54%] left-[10%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-amber-400/70 text-[10px] font-bold text-white shadow-lg">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span>Tarjetas UV</span>
+                </button>
+
+                <!-- Hotspot 3: Hablador QR -->
+                <button type="button" onclick="prefillCotizador('Hablador Nequi & Google')" class="hero-hotspot absolute top-[46%] right-[8%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-orange-400/70 text-[10px] font-bold text-white shadow-lg">
+                  <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                  <span>Hablador QR</span>
+                </button>
+
                 <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 backdrop-blur-md">
-                  <div class="text-xs font-bold text-white">Rótulo Acrílico 3D LED + Tarjetas UV + Hablador QR</div>
+                  <div class="text-xs font-bold text-white">Toca cualquier punto para cotizar al instante</div>
                   <div class="text-[11px] text-slate-400">Producción real en Santiago de Cali</div>
+                </div>
+              </div>
+
+              <!-- Escenario 3: Noche LED Neon Flex -->
+              <div id="hero-led-stage" class="hidden relative w-full h-[290px] sm:h-[310px] rounded-2xl overflow-hidden bg-slate-950 border border-sky-500/40 my-3 shadow-[0_0_30px_rgba(14,165,233,0.22)]">
+                <img
+                  alt="Aviso Neón Flex LED nocturno fabricado por ARTIMP Cali"
+                  class="w-full h-full object-cover brightness-90 contrast-110"
+                  loading="lazy"
+                  src="assets/catalogo/aviso-neon-flex-azul-barberia.webp"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-sky-950/20 to-slate-950/35 pointer-events-none"></div>
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/60 backdrop-blur-md text-[10px] font-bold uppercase text-sky-200">
+                  <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                  LED Encendido · Impacto 24/7
+                </span>
+                <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-950/90 border border-sky-500/35 backdrop-blur-md flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">Neón Flex &amp; Acrílico Retroiluminado</div>
+                    <div class="text-[11px] text-sky-300">Haz visible tu negocio de día y de noche</div>
+                  </div>
+                  <button type="button" onclick="prefillCotizador('Avisos 3D / Fachada')" class="px-2.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-[10.5px] font-extrabold uppercase shrink-0 transition-colors">
+                    Cotizar
+                  </button>
                 </div>
               </div>
 
@@ -460,30 +481,34 @@
             <span class="material-symbols-outlined text-[16px]">touch_app</span> Catálogo Interactivo por Especialidad
           </div>
           <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Nuestras 4 Líneas de Producción
+            Nuestras 5 Líneas de Producción
           </h2>
           <p class="text-slate-600 text-sm sm:text-base mt-2.5">
-            Selecciona una especialidad para ver materiales, ventajas y cotizar al instante sin hacer scroll eterno.
+            Selecciona una especialidad para probar nuestros simuladores interactivos, ver materiales y cotizar al instante.
           </p>
         </div>
 
         <!-- Botones de Pestañas -->
-        <div class="grid grid-cols-2 lg:flex lg:flex-wrap justify-center gap-2 p-1.5 bg-slate-100 rounded-2xl max-w-4xl mx-auto border border-slate-200 mb-8 shadow-inner">
-          <button type="button" class="service-tab-btn flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 bg-sky-600 text-white shadow-sm" id="btn-tab-avisos" onclick="switchServiceTab('tab-avisos')">
+        <div class="grid grid-cols-2 lg:flex lg:flex-wrap justify-center gap-2 p-1.5 bg-slate-100 rounded-2xl max-w-5xl mx-auto border border-slate-200 mb-8 shadow-inner">
+          <button type="button" class="service-tab-btn flex-1 py-3 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold uppercase transition-all flex items-center justify-center gap-1.5 bg-sky-600 text-white shadow-sm" id="btn-tab-avisos" onclick="switchServiceTab('tab-avisos')">
             <span class="material-symbols-outlined text-[18px]">wb_incandescent</span>
-            <span>Avisos 3D &amp; Neón LED</span>
+            <span>Avisos 3D &amp; LED</span>
           </button>
-          <button type="button" class="service-tab-btn flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-litografia" onclick="switchServiceTab('tab-litografia')">
+          <button type="button" class="service-tab-btn flex-1 py-3 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold uppercase transition-all flex items-center justify-center gap-1.5 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-litografia" onclick="switchServiceTab('tab-litografia')">
             <span class="material-symbols-outlined text-[18px]">print</span>
-            <span>Imprenta &amp; Litografía</span>
+            <span>Litografía &amp; UV</span>
           </button>
-          <button type="button" class="service-tab-btn flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-digital" onclick="switchServiceTab('tab-digital')">
+          <button type="button" class="service-tab-btn flex-1 py-3 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold uppercase transition-all flex items-center justify-center gap-1.5 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-digital" onclick="switchServiceTab('tab-digital')">
             <span class="material-symbols-outlined text-[18px]">devices</span>
             <span>Menús QR &amp; Web</span>
           </button>
-          <button type="button" class="service-tab-btn flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-pop" onclick="switchServiceTab('tab-pop')">
+          <button type="button" class="service-tab-btn flex-1 py-3 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold uppercase transition-all flex items-center justify-center gap-1.5 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-videos" onclick="switchServiceTab('tab-videos')">
+            <span class="material-symbols-outlined text-[18px]">movie</span>
+            <span>Videos &amp; Reels 9:16</span>
+          </button>
+          <button type="button" class="service-tab-btn col-span-2 lg:col-span-1 flex-1 py-3 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold uppercase transition-all flex items-center justify-center gap-1.5 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60" id="btn-tab-pop" onclick="switchServiceTab('tab-pop')">
             <span class="material-symbols-outlined text-[18px]">storefront</span>
-            <span>Empaques, Stickers &amp; POP</span>
+            <span>Empaques &amp; QR POP</span>
           </button>
         </div>
 
@@ -541,25 +566,44 @@
                 </a>
               </div>
             </div>
-            <div class="lg:col-span-5">
-              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <div class="text-xs font-bold uppercase text-sky-700">Especificaciones de Fabricación</div>
-                <ul class="text-xs space-y-2.5 text-slate-700">
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Materiales:</span>
-                    <span class="font-bold text-slate-900">Acrílico · ACM · Poliestireno · Lona</span>
+            <div class="lg:col-span-5 space-y-4">
+              <!-- Simulador Interactivo: Fachada Día vs. Noche LED -->
+              <div class="rounded-2xl overflow-hidden border border-slate-200 bg-brand-navy shadow-lg">
+                <div class="led-sim-stage relative aspect-[16/10] w-full bg-slate-950" id="led-sim-stage">
+                  <img src="assets/avisos-led.webp" alt="Simulador fachada aviso 3D LED ARTIMP Cali" loading="lazy" class="w-full h-full object-cover" />
+                  <div class="led-sim-night-tint"></div>
+                  <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+                    <div class="led-sim-sign-glow led-sim-neon-ring px-5 py-2.5 rounded-xl bg-slate-950/55 backdrop-blur-[2px] border text-center">
+                      <span class="font-heading text-lg sm:text-xl font-extrabold tracking-widest text-white block">TU MARCA 3D</span>
+                      <span class="text-[9.5px] font-mono uppercase tracking-[0.2em] text-sky-300 block">Acrílico + LED</span>
+                    </div>
+                  </div>
+                  <span id="led-sim-status" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-sky-400/50 text-[10px] font-bold text-sky-300 uppercase">🌙 Noche LED · 82%</span>
+                </div>
+                <div class="p-3.5 bg-slate-900 border-t border-slate-800 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <button type="button" id="btn-led-day" class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 hover:bg-slate-700 transition-colors">☀️ Día</button>
+                    <span class="text-slate-400 font-normal text-[10.5px]">Desliza para probar el encendido</span>
+                    <button type="button" id="btn-led-night" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white hover:bg-sky-500 transition-colors">🌙 Noche LED</button>
+                  </div>
+                  <input type="range" id="led-night-slider" min="0" max="100" value="82" aria-label="Intensidad simulación día a noche LED" class="led-range w-full" />
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                <div class="text-[11px] font-bold uppercase text-sky-700">Especificaciones Clave</div>
+                <ul class="text-xs space-y-1.5 text-slate-700">
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Materiales:</span>
+                    <span class="font-bold text-slate-900 text-right">Acrílico · ACM · Lona</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Iluminación:</span>
-                    <span class="font-bold text-slate-900">Módulos LED exteriores + fuente</span>
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Iluminación:</span>
+                    <span class="font-bold text-slate-900 text-right">LED exterior + fuente</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Cobertura:</span>
-                    <span class="font-bold text-slate-900">Cali, Jamundí, Palmira y Yumbo</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="font-medium text-slate-500">Modalidad:</span>
-                    <span class="font-bold text-slate-900">Cotización exacta según medidas</span>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Cobertura:</span>
+                    <span class="font-bold text-slate-900 text-right">Cali, Jamundí, Palmira, Yumbo</span>
                   </li>
                 </ul>
               </div>
@@ -621,25 +665,49 @@
                 </a>
               </div>
             </div>
-            <div class="lg:col-span-5">
-              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <div class="text-xs font-bold uppercase text-sky-700">Opciones por Presupuesto</div>
-                <ul class="text-xs space-y-2.5 text-slate-700">
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Línea Impulso:</span>
-                    <span class="font-bold text-slate-900">Propalcote full color ágil</span>
+            <div class="lg:col-span-5 space-y-4">
+              <!-- Inspector Táctil 3D: Reserva Brillo UV & Foil Dorado -->
+              <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 shadow-lg space-y-3">
+                <div class="flex items-center justify-between text-[10.5px] font-bold uppercase">
+                  <span class="text-amber-300 inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">auto_awesome</span>Inspector Foil &amp; Brillo UV</span>
+                  <span class="text-slate-400 font-mono">Mueve el cursor</span>
+                </div>
+                <div class="uv-card-perspective py-2 flex justify-center">
+                  <div id="uv-inspector-card" class="uv-card-stage w-full max-w-[320px] aspect-[1.72/1] rounded-xl border border-amber-400/35 shadow-2xl p-5 flex flex-col justify-between overflow-hidden cursor-crosshair select-none">
+                    <div class="uv-foil-shine"></div>
+                    <div class="relative z-10 flex items-start justify-between gap-2">
+                      <span class="text-[9.5px] font-mono uppercase tracking-[0.16em] text-slate-400">Mate 300g · Soft Touch</span>
+                      <span class="px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold uppercase">Foil + UV</span>
+                    </div>
+                    <div class="relative z-10 space-y-1.5">
+                      <div class="uv-spot-logo font-heading text-3xl font-extrabold tracking-tight leading-none">ARTIMP</div>
+                      <div class="uv-emboss-line h-[2px] w-28 rounded-full"></div>
+                      <div class="text-[10.5px] font-semibold text-slate-200 tracking-wide">Tarjeta Ejecutiva 4×1 con Código QR</div>
+                    </div>
+                    <div class="relative z-10 flex items-center justify-between">
+                      <div class="text-[9.5px] text-slate-400 font-mono">CALI · +57 316 728 3557</div>
+                      <div class="w-8 h-8 rounded-md bg-white/95 p-0.5 flex items-center justify-center shadow">
+                        <span class="material-symbols-outlined text-slate-900 text-[24px]">qr_code_2</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                <div class="text-[11px] font-bold uppercase text-sky-700">Opciones por Presupuesto</div>
+                <ul class="text-xs space-y-1.5 text-slate-700">
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Impulso:</span>
+                    <span class="font-bold text-slate-900 text-right">Propalcote full color ágil</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Línea Comercial:</span>
-                    <span class="font-bold text-slate-900">Mate + Reserva Brillo UV</span>
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Comercial:</span>
+                    <span class="font-bold text-slate-900 text-right">Mate + Reserva Brillo UV</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Línea Premium:</span>
-                    <span class="font-bold text-slate-900">Acabados especiales y foil</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="font-medium text-slate-500">Envíos:</span>
-                    <span class="font-bold text-slate-900">Cali y despacho nacional</span>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Premium:</span>
+                    <span class="font-bold text-slate-900 text-right">Foil dorado / acabados lujo</span>
                   </li>
                 </ul>
               </div>
@@ -701,25 +769,30 @@
                 </a>
               </div>
             </div>
-            <div class="lg:col-span-5">
-              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <div class="text-xs font-bold uppercase text-sky-700">Ecosistema Digital ARTIMP</div>
-                <ul class="text-xs space-y-2.5 text-slate-700">
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Hosting &amp; SSL:</span>
-                    <span class="font-bold text-slate-900">Alojamiento HTTPS gratuito</span>
+            <div class="lg:col-span-5 space-y-4">
+              <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-brand-navy aspect-[16/10]">
+                <img src="assets/catalogo/hablador-adhesivo-qr-mesa.webp" alt="Menú digital QR en mesa ARTIMP Cali" loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold uppercase">&lt;1s · $0 Mensualidad</span>
+                <div class="absolute bottom-3 left-3 right-3 text-white">
+                  <div class="text-xs font-bold">Menú Interactivo + Pedidos WhatsApp</div>
+                  <div class="text-[11px] text-slate-300">Compatible con QR físico en acrílico o mesa</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                <div class="text-[11px] font-bold uppercase text-sky-700">Ecosistema Digital ARTIMP</div>
+                <ul class="text-xs space-y-1.5 text-slate-700">
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Hosting &amp; SSL:</span>
+                    <span class="font-bold text-slate-900 text-right">Alojamiento HTTPS gratuito</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Dominio propio:</span>
-                    <span class="font-bold text-slate-900">Compatible con .com / .com.co</span>
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Dominio propio:</span>
+                    <span class="font-bold text-slate-900 text-right">.com / .com.co opcional</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Piezas físicas:</span>
-                    <span class="font-bold text-slate-900">Incluye opción de habladores QR</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="font-medium text-slate-500">Entrega:</span>
-                    <span class="font-bold text-slate-900">100% en línea para toda Colombia</span>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Entrega:</span>
+                    <span class="font-bold text-slate-900 text-right">100% online para Colombia</span>
                   </li>
                 </ul>
               </div>
@@ -727,7 +800,91 @@
           </div>
         </div>
 
-        <!-- TAB 4: Empaques, Stickers y POP -->
+        <!-- TAB 4: Videos Comerciales & Reels 9:16 (NUEVA 5TA LÍNEA) -->
+        <div class="service-tab-content hidden" id="content-tab-videos">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xs">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-bold uppercase">Producción Audiovisual 9:16</span>
+                <span class="text-xs text-slate-500 font-mono">Reels · Shorts · TikTok · Ads</span>
+              </div>
+              <h3 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                Videos Publicitarios &amp; Reels Cinematográficos que Venden
+              </h3>
+              <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                No subas videos que nadie termina de ver. Producimos comerciales verticales 9:16 con ganchos visuales de 3 segundos, locución profesional, motion graphics dinámicos y llamado a la acción directo a tu WhatsApp.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                  <span class="material-symbols-outlined text-pink-600 text-[20px] mt-0.5">bolt</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Gancho Viral 3 Segundos</div>
+                    <div class="text-[11px] text-slate-500">Estructura pensada para frenar el scroll</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                  <span class="material-symbols-outlined text-pink-600 text-[20px] mt-0.5">record_voice_over</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Locución &amp; Subtítulos Dinámicos</div>
+                    <div class="text-[11px] text-slate-500">Retención alta incluso sin sonido</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                  <span class="material-symbols-outlined text-pink-600 text-[20px] mt-0.5">auto_awesome</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Motion Graphics &amp; VFX Pro</div>
+                    <div class="text-[11px] text-slate-500">Titulares 3D, transiciones y música masterizada</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                  <span class="material-symbols-outlined text-pink-600 text-[20px] mt-0.5">rocket_launch</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Listos para Pauta &amp; Estados</div>
+                    <div class="text-[11px] text-slate-500">Versión HD para redes + versión ligera WhatsApp</div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button type="button" class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase shadow-md shadow-orange-500/20 transition-all flex items-center gap-2" onclick="prefillCotizador('Videos & Reels Comerciales')">
+                  <span class="material-symbols-outlined text-[18px]">chat</span>
+                  <span>Cotizar Video o Paquete Reels</span>
+                </button>
+                <a href="#reels" class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-pink-400 text-slate-700 font-bold text-xs uppercase transition-colors">
+                  Ver Galería de Reels ↓
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="openReelStoryModal(2)" class="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-brand-navy border border-slate-700 shadow-lg text-left">
+                  <img src="assets/reels/03-videos-redes-flow.webp" alt="Preview Reel Videos para Redes ARTIMP" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                  <span class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/75 border border-white/25 flex items-center justify-center text-white group-hover:bg-pink-500 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                  </span>
+                  <span class="absolute bottom-2.5 left-2.5 right-2.5 text-[11px] font-bold text-white leading-tight">Videos para Redes 9:16</span>
+                </button>
+                <button type="button" onclick="openReelStoryModal(1)" class="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-brand-navy border border-slate-700 shadow-lg text-left">
+                  <img src="assets/reels/02-ecosistema-futurista.webp" alt="Preview Reel Ecosistema ARTIMP" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                  <span class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/75 border border-white/25 flex items-center justify-center text-white group-hover:bg-sky-500 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                  </span>
+                  <span class="absolute bottom-2.5 left-2.5 right-2.5 text-[11px] font-bold text-white leading-tight">Ecosistema Marca 360°</span>
+                </button>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                <div class="text-[11px] font-bold uppercase text-pink-700">Formatos de Entrega</div>
+                <div class="flex items-center justify-between text-xs text-slate-700">
+                  <span class="text-slate-500">Duraciones:</span>
+                  <span class="font-bold text-slate-900">30s · 45s · 60s · 89s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Empaques, Stickers y POP -->
         <div class="service-tab-content hidden" id="content-tab-pop">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xs">
             <div class="lg:col-span-7 space-y-5">
@@ -781,25 +938,30 @@
                 </a>
               </div>
             </div>
-            <div class="lg:col-span-5">
-              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <div class="text-xs font-bold uppercase text-sky-700">Detalles Técnicos POP</div>
-                <ul class="text-xs space-y-2.5 text-slate-700">
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Soportes QR:</span>
-                    <span class="font-bold text-slate-900">Acrílico cristal o rígido laminado</span>
+            <div class="lg:col-span-5 space-y-4">
+              <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-brand-navy aspect-[16/10]">
+                <img src="assets/hablador-qr.webp" alt="Hablador QR acrílico Nequi y reseñas Google ARTIMP Cali" loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-orange-500 text-white text-[10px] font-extrabold uppercase">Desde 1 unidad · Nequi + Google 5★</span>
+                <div class="absolute bottom-3 left-3 right-3 text-white">
+                  <div class="text-xs font-bold">Habladores QR Duales + Packaging</div>
+                  <div class="text-[11px] text-slate-300">Acrílico cristal o rígido laminado de alta durabilidad</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                <div class="text-[11px] font-bold uppercase text-sky-700">Detalles Técnicos POP</div>
+                <ul class="text-xs space-y-1.5 text-slate-700">
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Soportes QR:</span>
+                    <span class="font-bold text-slate-900 text-right">Acrílico cristal o rígido</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Cantidad mínima:</span>
-                    <span class="font-bold text-slate-900">Habladores desde 1 unidad</span>
+                  <li class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Etiquetas:</span>
+                    <span class="font-bold text-slate-900 text-right">Corte silueteado resistente</span>
                   </li>
-                  <li class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="font-medium text-slate-500">Etiquetas:</span>
-                    <span class="font-bold text-slate-900">Corte silueteado a cualquier forma</span>
-                  </li>
-                  <li class="flex items-center justify-between">
-                    <span class="font-medium text-slate-500">Logotipos:</span>
-                    <span class="font-bold text-slate-900">Entrega en vectores editables</span>
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Logotipos:</span>
+                    <span class="font-bold text-slate-900 text-right">Entrega en vectores editables</span>
                   </li>
                 </ul>
               </div>
@@ -1121,6 +1283,37 @@
           </p>
         </div>
 
+        <!-- Combos Rápidos en 1 Clic -->
+        <div class="mb-8 space-y-3">
+          <div class="flex items-center justify-center gap-2 text-xs font-extrabold uppercase text-slate-700">
+            <span class="text-orange-500">⚡</span>
+            <span>Combos Rápidos en 1 Clic</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button type="button" onclick="applyQuoteCombo('inauguracion')" class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-400 transition-all shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-heading font-extrabold text-slate-900">🚀 Inauguración Local</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-orange-100 text-orange-700">1-Clic</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Logo + Aviso Fachada + Tarjetas UV/QR + Volantes</p>
+            </button>
+            <button type="button" onclick="applyQuoteCombo('restaurante')" class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-400 transition-all shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-heading font-extrabold text-slate-900">🍽️ Gastro / Restaurante</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Top Ventas</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Menú Digital QR + Hablador Nequi/Google + Volantes</p>
+            </button>
+            <button type="button" onclick="applyQuoteCombo('digital360')" class="group text-left p-4 rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-400 transition-all shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-heading font-extrabold text-slate-900">🌐 Presencia Digital 360°</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Híbrido</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Página Web + Reel Comercial 9:16 + Tarjetas 4×1 QR</p>
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
             <!-- Paso 1 -->
@@ -1176,6 +1369,7 @@
                 <button data-prod="Vinilos y Pendones" class="product-chip px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:border-sky-500 transition-all" onclick="toggleProductChip(this, 'Vinilos y Pendones')" type="button">+ Vinilos &amp; Pendones</button>
                 <button data-prod="Stickers, Empaques y Bolsas" class="product-chip px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:border-sky-500 transition-all" onclick="toggleProductChip(this, 'Stickers, Empaques y Bolsas')" type="button">+ Stickers &amp; Empaques</button>
                 <button data-prod="Página Web Comercial" class="product-chip px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:border-sky-500 transition-all" onclick="toggleProductChip(this, 'Página Web Comercial')" type="button">+ Página Web</button>
+                <button data-prod="Videos & Reels Comerciales" class="product-chip px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:border-sky-500 transition-all" onclick="toggleProductChip(this, 'Videos & Reels Comerciales')" type="button">+ Videos &amp; Reels 9:16</button>
                 <button data-prod="Diseño de Logotipo / Marca" class="product-chip px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:border-sky-500 transition-all" onclick="toggleProductChip(this, 'Diseño de Logotipo / Marca')" type="button">+ Diseño de Logo</button>
               </div>
             </div>
@@ -1218,6 +1412,10 @@
                 </span>
               </div>
               <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-wrap select-all" id="whatsapp-message-preview"></div>
+              <div id="cotiz-eta-badge" class="mt-3 px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 flex items-center gap-2">
+                <span class="material-symbols-outlined text-sky-600 text-[18px] shrink-0">schedule</span>
+                <span><strong>Tiempo estimado:</strong> A confirmar según especificaciones</span>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
@@ -1244,6 +1442,51 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8B. ÚLTIMOS REELS FACEBOOK & INSTAGRAM (GALERÍA NATIVA 9:16 · 0 BLOQUEOS)
+    ========================================================================= -->
+    <section class="relative bg-brand-navy py-16 lg:py-20 text-white border-y border-slate-800" id="reels">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase mb-3">
+              <span class="material-symbols-outlined text-[18px]">movie</span>
+              Reels en Facebook &amp; Instagram
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Últimos Reels y Trabajos
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Explora nuestros comerciales verticales, avisos 3D LED, menús QR y tips de branding en Cali. Carga instantánea sin bloqueadores y enlace directo para cotizar.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="reelFilters" role="tablist" aria-label="Filtrar Reels por categoría">
+            <button type="button" class="reel-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-500 text-white border border-sky-400 transition-all" data-reel-filter="all">Todos</button>
+            <button type="button" class="reel-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-cardNavy text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all" data-reel-filter="digital">Digital &amp; QR</button>
+            <button type="button" class="reel-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-cardNavy text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all" data-reel-filter="avisos">Avisos 3D/LED</button>
+            <button type="button" class="reel-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-cardNavy text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all" data-reel-filter="impresos">Impresos</button>
+            <button type="button" class="reel-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-cardNavy text-slate-300 border border-slate-700 hover:border-sky-400/60 transition-all" data-reel-filter="tips">Tips Branding</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5" id="reelsGrid" aria-live="polite"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-brand-cardNavy border border-slate-700 hover:border-sky-400/60 text-white font-bold text-xs uppercase inline-flex items-center justify-center gap-2 transition-all" href="https://www.facebook.com/artimp.cali/reels/" rel="noopener noreferrer" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-sky-400"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span>Ver todos en Facebook</span>
+          </a>
+          <a class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-brand-cardNavy border border-slate-700 hover:border-pink-400/60 text-white font-bold text-xs uppercase inline-flex items-center justify-center gap-2 transition-all" href="https://www.instagram.com/artimp.cali/reels/" rel="noopener noreferrer" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-pink-400"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>Ver todos en Instagram</span>
+          </a>
+          <button type="button" id="reelsToggleMore" class="hidden w-full sm:w-auto px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase shadow-md shadow-orange-500/25 transition-all">
+            Ver los 15 Reels
+          </button>
         </div>
       </div>
     </section>
@@ -1311,7 +1554,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-10">
         <div class="lg:col-span-4 space-y-3">
           <div class="flex items-center gap-3">
-            <img alt="Logotipo Oficial ARTIMP Publicidad Cali" class="h-12 w-12 rounded-full object-cover ring-1 ring-white/20 shrink-0" src="assets/artimp-logo-circle.png" loading="lazy" />
+            <img alt="Logotipo Oficial ARTIMP Publicidad Cali" class="h-12 w-12 rounded-full object-cover ring-1 ring-white/20 shrink-0" src="assets/artimp-logo-circle.webp" width="48" height="48" loading="lazy" />
             <div>
               <span class="font-heading font-extrabold text-xl text-white block leading-none">ARTIMP</span>
               <span class="font-mono text-[10px] uppercase text-sky-400">El Arte de la Impresión</span>
@@ -1329,8 +1572,9 @@
         <div class="lg:col-span-2 space-y-2.5">
           <h4 class="font-heading font-bold text-xs uppercase text-white">Navegación</h4>
           <ul class="text-xs space-y-2 text-slate-400">
-            <li><a class="hover:text-sky-400 transition-colors" href="#servicios-tabs">4 Líneas de Producción</a></li>
+            <li><a class="hover:text-sky-400 transition-colors" href="#servicios-tabs">5 Líneas de Producción</a></li>
             <li><a class="hover:text-sky-400 transition-colors" href="#proyectos-video">Videos en YouTube</a></li>
+            <li><a class="hover:text-sky-400 transition-colors" href="#reels">Reels Facebook &amp; Instagram</a></li>
             <li><a class="hover:text-sky-400 transition-colors" href="demo-menu.html">Demo Menú Digital QR</a></li>
             <li><a class="hover:text-sky-400 transition-colors" href="catalogo.html">Catálogo Real (20 Fotos)</a></li>
             <li><a class="hover:text-sky-400 transition-colors" href="#diseno-web">Diseño de Páginas Web</a></li>
@@ -1398,6 +1642,55 @@
     <span class="material-symbols-outlined text-[19px]">chat</span>
     <span>Cotizar</span>
   </a>
+
+  <!-- Modal Visor Vertical 9:16 Tipo Stories (Reels In-Situ) -->
+  <div id="reel-story-modal" class="fixed inset-0 z-[80] hidden bg-slate-950/92 backdrop-blur-xl p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="story-title">
+    <div class="relative w-full max-w-[390px] aspect-[9/16] max-h-[90vh] rounded-3xl overflow-hidden bg-brand-darker border border-white/15 shadow-2xl flex flex-col">
+      <img id="story-img" src="" alt="" class="story-ken-burns absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-slate-950/75 pointer-events-none"></div>
+
+      <!-- Barra superior de progreso + cabecera -->
+      <div class="relative z-10 p-3.5 space-y-2.5">
+        <div id="story-progress-bars" class="flex gap-1"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="assets/artimp-logo-circle.webp" alt="ARTIMP" class="w-8 h-8 rounded-full ring-1 ring-sky-400/60 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">ARTIMP · <span id="story-cat" class="text-sky-300">Reel</span></div>
+              <div id="story-date" class="text-[10px] font-mono text-slate-300"></div>
+            </div>
+          </div>
+          <button type="button" onclick="closeReelStoryModal()" aria-label="Cerrar visor" class="w-9 h-9 rounded-full bg-slate-950/70 border border-white/20 text-white hover:bg-white hover:text-slate-950 flex items-center justify-center transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Botones laterales anterior / siguiente -->
+      <button type="button" onclick="stepReelStory(-1)" aria-label="Reel anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-slate-950/60 border border-white/20 text-white hover:bg-sky-500 flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+      </button>
+      <button type="button" onclick="stepReelStory(1)" aria-label="Reel siguiente" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-slate-950/60 border border-white/20 text-white hover:bg-sky-500 flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined text-[22px]">chevron_right</span>
+      </button>
+
+      <!-- Pie del Story con CTA directo -->
+      <div class="relative z-10 mt-auto p-4 sm:p-5 space-y-3">
+        <div class="space-y-1">
+          <h3 id="story-title" class="font-heading text-lg sm:text-xl font-extrabold text-white leading-tight"></h3>
+          <p id="story-hook" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+        <a id="story-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:brightness-105 text-slate-950 text-xs font-extrabold uppercase flex items-center justify-center gap-2 shadow-lg transition-all">
+          <span class="material-symbols-outlined text-[18px]">chat</span>
+          <span>Quiero uno así → Cotizar</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <a id="story-fb-btn" href="https://www.facebook.com/artimp.cali/reels/" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 hover:bg-sky-500 hover:text-white text-[11px] font-bold uppercase text-center transition-colors">Ver en Facebook</a>
+          <a id="story-ig-btn" href="https://www.instagram.com/artimp.cali/reels/" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-200 hover:bg-pink-500 hover:text-white text-[11px] font-bold uppercase text-center transition-colors">Ver en Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Scripts separados para rendimiento limpio -->
   <script src="catalogo-data.js"></script>

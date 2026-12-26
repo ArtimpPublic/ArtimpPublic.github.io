@@ -1,0 +1,172 @@
+{
+  "facebookReelsUrl": "https://www.facebook.com/artimp.cali/reels/",
+  "instagramReelsUrl": "https://www.instagram.com/artimp.cali/reels/",
+  "whatsapp": "573167283557",
+  "reels": [
+    {
+      "id": 1,
+      "slug": "01-menus-digitales-qr",
+      "category": "digital",
+      "categoryLabel": "Digital & QR",
+      "date": "26 dic 2026",
+      "title": "Menús Digitales QR sin mensualidades",
+      "hook": "Actualiza precios y platos desde tu celular con enlace directo a WhatsApp.",
+      "thumb": "assets/reels/01-menus-digitales-qr.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Menús Digitales QR en su web y quiero cotizar el mío."
+    },
+    {
+      "id": 2,
+      "slug": "02-ecosistema-futurista",
+      "category": "digital",
+      "categoryLabel": "Marca Integral",
+      "date": "28 dic 2026",
+      "title": "Ecosistema Físico + Digital ARTIMP",
+      "hook": "Avisos 3D LED, litografía, menús QR, web y videos bajo una sola identidad.",
+      "thumb": "assets/reels/02-ecosistema-futurista.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel del Ecosistema ARTIMP y quiero asesoría para mi negocio."
+    },
+    {
+      "id": 3,
+      "slug": "03-videos-redes-flow",
+      "category": "digital",
+      "categoryLabel": "Video Marketing",
+      "date": "30 dic 2026",
+      "title": "Videos Publicitarios para Redes 9:16",
+      "hook": "Reels con ganchos de 3 segundos pensados para convertir vistas en mensajes.",
+      "thumb": "assets/reels/03-videos-redes-flow.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Videos para Redes y quiero cotizar un paquete de videos."
+    },
+    {
+      "id": 4,
+      "slug": "04-logo-profesional",
+      "category": "impresos",
+      "categoryLabel": "Branding",
+      "date": "01 ene 2027",
+      "title": "Diseño de Logotipo Profesional",
+      "hook": "Identidad visual vectorial lista para fachadas 3D, impresos y redes.",
+      "thumb": "assets/reels/04-logo-profesional.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Diseño de Logo Pro y quiero renovar mi marca."
+    },
+    {
+      "id": 5,
+      "slug": "05-tarjetas-4x1-qr",
+      "category": "impresos",
+      "categoryLabel": "Impresos QR",
+      "date": "03 ene 2027",
+      "title": "Tarjetas de Presentación 4x1 con QR",
+      "hook": "Cuatro herramientas de venta en un solo impreso que el cliente sí conserva.",
+      "thumb": "assets/reels/05-tarjetas-4x1-qr.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Tarjetas 4x1 con QR y quiero cotizar."
+    },
+    {
+      "id": 6,
+      "slug": "06-volantes-qr-pulso",
+      "category": "impresos",
+      "categoryLabel": "Litografía",
+      "date": "05 ene 2027",
+      "title": "Volantes Publicitarios con QR Medible",
+      "hook": "Alto contraste y llamado a la acción directo a tu WhatsApp o catálogo.",
+      "thumb": "assets/reels/06-volantes-qr-pulso.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Volantes QR y quiero cotizar un tiraje."
+    },
+    {
+      "id": 7,
+      "slug": "07-tip01-paleta-color",
+      "category": "tips",
+      "categoryLabel": "Tip Branding",
+      "date": "07 ene 2027",
+      "title": "Tip #1: Regla 60-30-10 de Color",
+      "hook": "Por qué limitar tu paleta hace que tus clientes te recuerden al instante.",
+      "thumb": "assets/reels/07-tip01-paleta-color.webp",
+      "waText": "¡Hola ARTIMP! Vi el Tip de Paleta de Color y quiero mejorar la imagen de mi marca."
+    },
+    {
+      "id": 8,
+      "slug": "08-avisos-acrilico-led",
+      "category": "avisos",
+      "categoryLabel": "Avisos 3D/LED",
+      "date": "09 ene 2027",
+      "title": "Avisos en Acrílico 3D con Luz LED",
+      "hook": "Corte láser de precisión e iluminación de bajo consumo para tu fachada.",
+      "thumb": "assets/reels/08-avisos-acrilico-led.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Avisos en Acrílico 3D LED y quiero cotizar medidas."
+    },
+    {
+      "id": 9,
+      "slug": "09-tip02-aviso-calle",
+      "category": "tips",
+      "categoryLabel": "Tip Branding",
+      "date": "11 ene 2027",
+      "title": "Tip #2: Aviso que se lee en 3 segundos",
+      "hook": "Checklist rápido de contraste y jerarquía para que tu local no pase invisible.",
+      "thumb": "assets/reels/09-tip02-aviso-calle.webp",
+      "waText": "¡Hola ARTIMP! Vi el Tip de Aviso de Calle y quiero asesoría para mi fachada."
+    },
+    {
+      "id": 10,
+      "slug": "10-bolsas-boutique-tela",
+      "category": "impresos",
+      "categoryLabel": "Empaques",
+      "date": "13 ene 2027",
+      "title": "Bolsas Boutique en Tela Personalizadas",
+      "hook": "Publicidad caminando por la ciudad con acabados reutilizables de marca.",
+      "thumb": "assets/reels/10-bolsas-boutique-tela.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Bolsas Boutique en Tela y quiero cotizar."
+    },
+    {
+      "id": 11,
+      "slug": "11-paginas-web-cyberpunk",
+      "category": "digital",
+      "categoryLabel": "Diseño Web",
+      "date": "15 ene 2027",
+      "title": "Páginas Web de Alta Conversión",
+      "hook": "Tu sucursal digital 24/7 con catálogo interactivo, SEO local y WhatsApp.",
+      "thumb": "assets/reels/11-paginas-web-cyberpunk.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Páginas Web y quiero cotizar la web de mi negocio."
+    },
+    {
+      "id": 12,
+      "slug": "12-tip03-volantes-basura",
+      "category": "tips",
+      "categoryLabel": "Tip Branding",
+      "date": "17 ene 2027",
+      "title": "Tip #3: 3 errores en volantes impresos",
+      "hook": "Evita que tu inversión promocional termine en el piso sin generar ventas.",
+      "thumb": "assets/reels/12-tip03-volantes-basura.webp",
+      "waText": "¡Hola ARTIMP! Vi el Tip de Volantes y quiero diseñar una promo efectiva."
+    },
+    {
+      "id": 13,
+      "slug": "13-cartas-menu-v3",
+      "category": "impresos",
+      "categoryLabel": "Restaurantes",
+      "date": "19 ene 2027",
+      "title": "Cartas Menú Corporativas Impresas",
+      "hook": "Laminado resistente y diseño estratégico para destacar tus platos estrella.",
+      "thumb": "assets/reels/13-cartas-menu-v3.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Cartas Menú Corporativas y quiero cotizar."
+    },
+    {
+      "id": 14,
+      "slug": "14-tip04-aviso-nocturno",
+      "category": "tips",
+      "categoryLabel": "Tip Branding",
+      "date": "21 ene 2027",
+      "title": "Tip #4: Visibilidad Nocturna LED",
+      "hook": "Por qué un local sin luz propia pierde clientes desde las 6:00 p. m.",
+      "thumb": "assets/reels/14-tip04-aviso-nocturno.webp",
+      "waText": "¡Hola ARTIMP! Vi el Tip de Aviso Nocturno y quiero opciones en LED o Neon Flex."
+    },
+    {
+      "id": 15,
+      "slug": "15-avisos-lona",
+      "category": "avisos",
+      "categoryLabel": "Gran Formato",
+      "date": "23 ene 2027",
+      "title": "Avisos y Pendones en Lona HD",
+      "hook": "Visibilidad rápida, colores vivos y resistencia al sol y lluvia en Cali.",
+      "thumb": "assets/reels/15-avisos-lona.webp",
+      "waText": "¡Hola ARTIMP! Vi el Reel de Avisos en Lona y quiero cotizar medidas."
+    }
+  ]
+}
