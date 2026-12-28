@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo enviarnos tus archivos | ARTIMP Publicidad Cali</title>
+  <meta name="description" content="Guía rápida para enviar tus diseños y archivos listos para impresión en ARTIMP Publicidad Cali: formatos ideales, curvas, CMYK, sangrado y envío por WhatsApp o correo." />
+  <meta name="theme-color" content="#0B1120" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="¿Cómo enviarnos tus archivos para impresión? — ARTIMP" />
+  <meta property="og:description" content="5 pasos sencillos para que tu impresión quede nítida, con colores fieles y sin retrasos." />
+  <meta property="og:image" content="https://artimppublic.github.io/assets/artimp-logo-circle.png" />
+  <meta property="og:url" content="https://artimppublic.github.io/guia-archivos.html" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070C17;
+      --surface: #0F172A;
+      --surface-2: #152036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --c: #0EA5E9;
+      --m: #EC4899;
+      --y: #FACC15;
+      --g: #10B981;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(14, 165, 233, 0.18), transparent 60%),
+        radial-gradient(700px 450px at 95% 5%, rgba(236, 72, 153, 0.15), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cmyk-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 4px;
+      width: 100%;
+    }
+    .cmyk-bar span:nth-child(1) { background: #06B6D4; }
+    .cmyk-bar span:nth-child(2) { background: #EC4899; }
+    .cmyk-bar span:nth-child(3) { background: #FACC15; }
+    .cmyk-bar span:nth-child(4) { background: #334155; }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.35);
+    }
+    .brand strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      display: block;
+      line-height: 1.1;
+    }
+    .brand small {
+      color: var(--c);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .pill {
+      text-decoration: none;
+      color: #CBD5E1;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      transition: .2s;
+    }
+    .pill:hover { border-color: var(--c); color: #fff; }
+    .hero {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38BDF8;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(24px, 4.2vw, 34px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: #CBD5E1;
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .formats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+    .fmt {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .fmt strong {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      margin-bottom: 6px;
+    }
+    .fmt.c strong { background: rgba(14,165,233,.18); color: #38BDF8; }
+    .fmt.m strong { background: rgba(236,72,153,.18); color: #F472B6; }
+    .fmt.y strong { background: rgba(250,204,21,.16); color: #FDE047; }
+    .fmt.g strong { background: rgba(16,185,129,.18); color: #34D399; }
+    .fmt p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, #0EA5E9, #2563EB);
+    }
+    .step:nth-child(2) .num { background: linear-gradient(135deg, #EC4899, #BE185D); }
+    .step:nth-child(3) .num { background: linear-gradient(135deg, #F59E0B, #B45309); }
+    .step:nth-child(4) .num { background: linear-gradient(135deg, #10B981, #047857); }
+    .step:nth-child(5) .num { background: linear-gradient(135deg, #6366F1, #4338CA); }
+    .step strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+    .step span { font-size: 13px; color: #CBD5E1; line-height: 1.45; }
+    .send-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .send-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .send-card .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--g);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .send-card.warn .tag { color: #FBBF24; }
+    .send-card > strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+    .send-card p { margin: 0; font-size: 13px; color: #CBD5E1; line-height: 1.45; }
+    .avoid {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      font-size: 13px;
+      color: #FECACA;
+      line-height: 1.45;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.16));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .cta-box h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    .cta-box p {
+      margin: 0 0 16px;
+      color: #CBD5E1;
+      font-size: 14px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: .95; }
+    .btn-wa { background: #10B981; color: #052E16; }
+    .btn-sec { background: #0F172A; color: #F8FAFC; border: 1px solid var(--border); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 24px;
+      line-height: 1.6;
+    }
+    footer a { color: #38BDF8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="cmyk-bar"><span></span><span></span><span></span><span></span></div>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="assets/artimp-logo-circle.png" alt="Logo ARTIMP Publicidad" />
+        <div>
+          <strong>ARTIMP Publicidad</strong>
+          <small>El Arte de la Impresión</small>
+        </div>
+      </a>
+      <nav class="nav-pills">
+        <a class="pill" href="tarjeta.html">Tarjeta Digital</a>
+        <a class="pill" href="catalogo.html">Catálogo</a>
+        <a class="pill" href="index.html">Inicio</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Guía de Pre-prensa · 1 minuto</span>
+      <h1>¿Cómo enviarnos tus archivos para que queden perfectos?</h1>
+      <p class="lead">Con estos 5 pasos sencillos evitamos textos cambiados, colores apagados o impresiones borrosas. Si solo tienes una foto o idea, ¡tranquilo! Nosotros te ayudamos a prepararlo.</p>
+    </section>
+
+    <section class="section">
+      <h2>📁 Formatos recomendados</h2>
+      <div class="formats">
+        <div class="fmt c">
+          <strong>.PDF</strong>
+          <p>Exportado para impresión (alta calidad) con fuentes en curvas.</p>
+        </div>
+        <div class="fmt m">
+          <strong>.CDR / .AI</strong>
+          <p>CorelDRAW o Illustrator con todos los textos convertidos a curvas.</p>
+        </div>
+        <div class="fmt g">
+          <strong>.SVG / .EPS</strong>
+          <p>Ideal para logotipos, corte láser, vinilo de corte y avisos 3D.</p>
+        </div>
+        <div class="fmt y">
+          <strong>.PNG / .JPG</strong>
+          <p>Solo si viene en tamaño real a <strong>300 DPI</strong> (no capturas).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>✅ Checklist de 5 pasos</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <strong>Convierte los textos a curvas o contornos</strong>
+            <span>Así la tipografía nunca se cambia ni se desconfigura al abrir tu archivo en el taller.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <strong>Trabaja el color en modo CMYK</strong>
+            <span>Las pantallas usan RGB (luz). Para que los colores impresos se vean fieles, exporta en CMYK.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <strong>Deja 3 mm de sangrado y margen interno</strong>
+            <span>Extiende el fondo 3 mm por cada lado y aleja textos/logos al menos 4 mm del borde de corte.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <strong>Usa imágenes en alta resolución</strong>
+            <span>Evita capturas de pantalla o fotos descargadas de estados/redes que se ven pixeladas al ampliar.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">5</div>
+          <div>
+            <strong>Indícanos medida exacta y acabados</strong>
+            <span>Ancho × alto en cm, cantidad y acabado (brillo, mate, laminado, ojales, tubos, troquel, etc.).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🚀 ¿Cómo enviarnos el archivo sin perder calidad?</h2>
+      <div class="send-grid">
+        <div class="send-card">
+          <span class="tag">Recomendado · Móvil</span>
+          <strong>WhatsApp → Adjuntar como Documento</strong>
+          <p>Toca el ícono del clip (📎) → <strong>Documento</strong>. ¡Nunca lo envíes como Foto porque WhatsApp lo comprime!</p>
+        </div>
+        <div class="send-card">
+          <span class="tag">Recomendado · PC</span>
+          <strong>Correo electrónico</strong>
+          <p>Envíalo a <strong style="color:#38BDF8">artimp.cali@gmail.com</strong> indicando tu nombre, producto, medida y cantidad.</p>
+        </div>
+        <div class="send-card warn">
+          <span class="tag">Archivos pesados (+20 MB)</span>
+          <strong>Enlace de Google Drive o WeTransfer</strong>
+          <p>Sube el archivo y compártenos el enlace público de descarga por WhatsApp o correo.</p>
+        </div>
+      </div>
+      <div class="avoid">
+        <strong>⚠ Evita enviar:</strong> capturas de pantalla del diseño, logos pegados dentro de Word/PowerPoint, o fotos tomadas al monitor del computador. Si solo cuentas con eso, nuestro equipo de diseño puede vectorizarlo o rehacerlo con un pequeño cargo adicional.
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h3>¿Ya tienes tu archivo o tienes dudas?</h3>
+      <p>Escríbenos y revisamos tu diseño antes de mandar a imprimir.</p>
+      <div class="btn-row">
+        <a class="btn btn-wa" href="https://wa.me/573167283557?text=%C2%A1Hola%20ARTIMP!%20Tengo%20un%20archivo%20para%20revisar%20e%20imprimir." target="_blank" rel="noopener">Enviar por WhatsApp →</a>
+        <a class="btn btn-sec" href="tarjeta.html">Guardar contacto ARTIMP</a>
+      </div>
+    </section>
+
+    <footer>
+      <strong>ARTIMP Publicidad — El Arte de la Impresión</strong> · NIT 94384997-7<br />
+      Cali, Valle del Cauca, Colombia · <a href="tel:+573167283557">316 728 3557</a> · <a href="tel:+573152009581">315 200 9581</a> · <a href="mailto:artimp.cali@gmail.com">artimp.cali@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
